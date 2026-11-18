@@ -1,1 +1,1 @@
-module.exports = require('./_lib/taxi-service').taxiHandler('taxi_booking');
+module.exports = require('./_lib/taxi-service').closedTaxiBooking;

@@ -305,26 +305,35 @@ test('taxi page has two rate cards, no price example and no pickup-time fields',
   assert.doesNotMatch(page, /Een rit van 8 km|name="(?:pickupTime|morningTime)"|type="time"/);
 });
 
-test('taxi details flank the form on wide screens and follow it on small screens', () => {
+test('taxi details flank the closure notice on wide screens and follow it on small screens', () => {
   const page = fs.readFileSync(path.join(__dirname, '../taxi-service.html'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '../assets/css/styles.css'), 'utf8');
-  const form = page.indexOf('aria-label="Boekingsformulier Taxi Service"');
+  const notice = page.indexOf('aria-labelledby="taxi-closed-title"');
   const rates = page.indexOf('class="taxi-sidebar taxi-sidebar--rates"');
   const practical = page.indexOf('class="taxi-sidebar taxi-sidebar--practical"');
-  assert.ok(form !== -1 && form < rates && rates < practical);
+  assert.ok(notice !== -1 && notice < rates && rates < practical);
   assert.match(page, /id="ritprijs"/);
   assert.match(css, /grid-template-areas:\s*"form"\s*"rates"\s*"practical"/);
   assert.match(css, /@media \(min-width: 1100px\)[\s\S]*?grid-template-areas: "rates form practical"/);
 });
 
-test('booking consent is short, required and linked to four readable agreements', () => {
+test('the public taxi page shows the closure and does not offer the form or reminder', () => {
   const page = fs.readFileSync(path.join(__dirname, '../taxi-service.html'), 'utf8');
-  assert.match(page, /name="consent"[^>]*required[^>]*aria-describedby="taxi-booking-terms"/);
-  assert.match(page, /Ik schrijf mijn groep definitief in en ga akkoord met deze afspraken\./);
-  const terms = page.match(/<ul id="taxi-booking-terms"[^>]*>([\s\S]*?)<\/ul>/)[1];
-  assert.equal((terms.match(/<li>/g) || []).length, 4);
-  for (const rule of ['per adres, niet per persoon', 'Heen en terug worden apart aangerekend', 'prijs is een schatting', 'Op de dag zelf boeken kost meer', 'vooraf heeft geboekt, krijgt voorrang']) {
-    assert.ok(terms.includes(rule));
+  assert.match(page, /id="taxi-closed-title">Reservaties gesloten<\/h2>/);
+  assert.match(page, /Je reservatie blijft geldig\./);
+  assert.doesNotMatch(page, /data-taxi-form|\/api\/taxi-booking|rotary-royal-deadline\.js/);
+});
+
+test('both public booking endpoints reject submissions after closure', async () => {
+  for (const handler of [require('../api/taxi-booking'), require('../api/taxi-interest')]) {
+    const response = {
+      setHeader(name, value) { assert.deepEqual([name, value], ['Cache-Control', 'no-store']); },
+      status(code) { assert.equal(code, 410); return this; },
+      json(body) { return body; },
+    };
+    const result = await handler({ method: 'POST', body: input() }, response);
+    assert.equal(result.ok, false);
+    assert.match(result.message, /reservaties.*gesloten/);
   }
 });
 

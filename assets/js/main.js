@@ -77,7 +77,7 @@ const fixedCalendarItems = [
     title: "Taxi Service voor Rotary Royal",
     date: "2026-11-20",
     label: "Opkomend event",
-    description: "Vervoer van en naar Rotary Royal in Krekelhof Gooik. Vooraf inschrijven kan tot en met 18 november 2026.",
+    description: "Vervoer van en naar Rotary Royal in Krekelhof Gooik. De online reservaties zijn gesloten.",
     time: "Event om 19u",
     location: "Krekelhof Gooik",
     href: "taxi-service.html",

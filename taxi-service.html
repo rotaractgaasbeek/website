@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-    <meta name="description" content="Boek je Taxi Service voor Rotary Royal op 20 november 2026 in Krekelhof Gooik. Bereken je ritprijs: vanaf €10 per adres per rit, niet per persoon.">
+    <meta name="description" content="Praktische informatie over de Taxi Service voor Rotary Royal op 20 november 2026 in Krekelhof Gooik. De online reservaties zijn gesloten.">
     <title>Taxi Service voor Rotary Royal | Rotaract Gaasbeek Pajottenland</title>
     <link rel="canonical" href="https://www.rotaractgaasbeek.be/taxi-service.html">
     <link rel="alternate" hreflang="nl-BE" href="https://www.rotaractgaasbeek.be/taxi-service.html">
@@ -15,12 +15,12 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://www.rotaractgaasbeek.be/taxi-service.html">
     <meta property="og:title" content="Taxi Service voor Rotary Royal | Rotaract Gaasbeek Pajottenland">
-    <meta property="og:description" content="Boek je vervoer van en naar Krekelhof Gooik voor Rotary Royal op 20 november 2026. Bereken je geschatte prijs per adres en kies zelf wanneer je naar huis vertrekt.">
+    <meta property="og:description" content="Taxi Service voor Rotary Royal op 20 november 2026 in Krekelhof Gooik. De online reservaties zijn gesloten.">
     <meta property="og:image" content="https://www.rotaractgaasbeek.be/assets/images/photos/taxi-service.jpg">
     <meta property="og:image:alt" content="Taxi service met Rotaract-vrijwilligers">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Taxi Service voor Rotary Royal | Rotaract Gaasbeek Pajottenland">
-    <meta name="twitter:description" content="Schrijf je definitief in voor de Taxi Service van Rotary Royal en bereken je geschatte ritprijs per adres.">
+    <meta name="twitter:description" content="De online reservaties voor de Taxi Service van Rotary Royal zijn gesloten.">
     <meta name="twitter:image" content="https://www.rotaractgaasbeek.be/assets/images/photos/taxi-service.jpg">
     <link rel="icon" href="/assets/images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -69,10 +69,10 @@
         <div class="page-hero__content">
           <div class="page-hero__body">
             <p class="eyebrow">Taxi Service · 20 november 2026</p>
-            <h1 class="page-title">Boek je taxi voor Rotary Royal</h1>
-            <p class="lead">Krekelhof Gooik · Vanaf €10 per adres per rit.<br>Inschrijven tot en met <strong><time datetime="2026-11-18">18 november 2026</time></strong>.</p>
+            <h1 class="page-title">Taxi Service voor Rotary Royal</h1>
+            <p class="lead">Krekelhof Gooik · Vanaf €10 per adres per rit.<br><strong>Online reservaties gesloten.</strong></p>
             <div class="hero__actions">
-              <a class="button button--primary" href="#inschrijven">Schrijf je in</a>
+              <a class="button button--primary" href="#inschrijven">Bekijk de praktische info</a>
             </div>
           </div>
         </div>
@@ -81,98 +81,15 @@
       <section class="section section--paper taxi-signup" id="inschrijven">
         <span id="interesse" aria-hidden="true"></span>
         <div class="wrap taxi-booking">
-          <section class="form-panel" aria-label="Boekingsformulier Taxi Service">
-            <h2>Schrijf je hier in</h2>
-            <p class="form-intro">Schrijf je vooraf in tot en met <strong><time datetime="2026-11-18">18 november 2026</time></strong>. Vul één formulier in per groep op hetzelfde adres. Je krijgt een bevestiging per e-mail.</p>
-            <noscript><p>Schakel JavaScript in om je prijs te berekenen en je boeking te versturen. Je kunt ook mailen naar <a href="mailto:info@rotaractgaasbeek.be">info@rotaractgaasbeek.be</a>.</p></noscript>
-            <form class="form-grid" action="/api/taxi-booking" method="post" data-taxi-form>
-              <div class="form-honeypot" aria-hidden="true">
-                <label for="taxi-website">Laat dit veld leeg</label>
-                <input id="taxi-website" name="website" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <div class="field">
-                <label for="taxi-name">Voor- en achternaam</label>
-                <input id="taxi-name" name="name" type="text" autocomplete="name" maxlength="120" required>
-              </div>
-              <div class="field">
-                <label for="taxi-phone">Telefoonnummer</label>
-                <input id="taxi-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required>
-              </div>
-              <div class="field field--full">
-                <label for="taxi-email">E-mailadres</label>
-                <input id="taxi-email" name="email" type="email" autocomplete="email" maxlength="180" required>
-              </div>
-              <div class="field">
-                <label for="taxi-street">Straat</label>
-                <input id="taxi-street" name="street" autocomplete="address-line1" maxlength="160" data-taxi-route required>
-              </div>
-              <div class="field">
-                <label for="taxi-house">Huisnummer</label>
-                <input id="taxi-house" name="houseNumber" maxlength="20" data-taxi-route required>
-              </div>
-              <div class="field">
-                <label for="taxi-postcode">Postcode</label>
-                <input id="taxi-postcode" name="postalCode" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" data-taxi-route required>
-              </div>
-              <div class="field">
-                <label for="taxi-city">Gemeente (België)</label>
-                <input id="taxi-city" name="city" autocomplete="address-level2" maxlength="100" data-taxi-route required>
-              </div>
-              <div class="field">
-                <label for="taxi-passengers">Aantal personen op dit adres</label>
-                <input id="taxi-passengers" name="passengers" type="number" min="1" max="50" step="1" value="2" required>
-              </div>
-              <div class="field">
-                <label for="taxi-trip">Welke ritten wil je boeken?</label>
-                <select id="taxi-trip" name="trip" data-taxi-route required>
-                  <option value="round-trip">Heen en terug</option>
-                  <option value="outbound">Alleen naar Krekelhof</option>
-                  <option value="home">Alleen naar huis</option>
-                  <option value="home-morning">Naar huis + 's ochtends naar mijn wagen</option>
-                </select>
-              </div>
-              <details class="field field--full taxi-optional taxi-estimator" aria-labelledby="taxi-estimate-title">
-                <summary id="taxi-estimate-title">Bereken je geschatte prijs <span>(optioneel)</span></summary>
-                <div class="taxi-optional__content">
-                  <p>We berekenen de rijafstand naar Krekelhof Gooik via Google Maps.</p>
-                  <button class="button button--primary" type="button" data-taxi-calculate>Bereken mijn prijsraming</button>
-                  <p class="form-status" role="status" aria-live="polite" data-taxi-estimate-status></p>
-                  <div data-taxi-estimate hidden></div>
-                  <p class="form-note">Dit is een schatting per adres, niet per persoon. Wegenwerken, omleidingen en andere omstandigheden kunnen de prijs wijzigen. Een eventuele toeslag voor een aanvraag op de dag zelf is niet inbegrepen.</p>
-                  <p class="form-note">Voor de berekening en boeking delen we alleen je adres met Google Maps, niet je contactgegevens. Je kunt ook zonder prijsraming boeken.</p>
-                </div>
-              </details>
-              <details class="field field--full taxi-optional">
-                <summary>Praktische opmerking toevoegen <span>(optioneel)</span></summary>
-                <div class="taxi-optional__content">
-                  <label for="taxi-notes">Opmerking voor de chauffeur</label>
-                  <textarea id="taxi-notes" name="notes" maxlength="1500" placeholder="Bijvoorbeeld een busnummer, kinderzitje of aanwijzing voor de chauffeur."></textarea>
-                </div>
-              </details>
-              <div class="field field--full taxi-booking-terms">
-                <h3>De afspraken op een rij</h3>
-                <ul id="taxi-booking-terms" class="taxi-booking-terms__list">
-                  <li><strong>Je betaalt per adres, niet per persoon.</strong> De prijs geldt voor je hele groep op hetzelfde adres.</li>
-                  <li><strong>Heen en terug worden apart aangerekend.</strong> Voor elke enkele rit geldt het tarief opnieuw.</li>
-                  <li><strong>De berekende prijs is een schatting.</strong> Door wegenwerken, omleidingen of andere omstandigheden kan de uiteindelijke prijs afwijken.</li>
-                  <li><strong>Op de dag zelf boeken kost meer.</strong> We spreken de toeslag vóór vertrek af. Wie vooraf heeft geboekt, krijgt voorrang.</li>
-                </ul>
-                <label class="taxi-consent" for="taxi-consent">
-                  <input id="taxi-consent" name="consent" type="checkbox" value="yes" required aria-describedby="taxi-booking-terms">
-                  <span>Ik schrijf mijn groep definitief in en ga akkoord met deze afspraken.</span>
-                </label>
-              </div>
-              <div class="field field--full form-actions">
-                <button class="button button--primary" type="submit">Definitief inschrijven</button>
-                <p class="form-note">We bewaren je boeking in Google Sheets en gebruiken je gegevens voor de ritplanning en de ontvangstbevestiging per e-mail. Lees ons <a href="privacy.html">privacybeleid</a>.</p>
-                <p class="form-status" role="status" aria-live="polite" data-taxi-status></p>
-              </div>
-            </form>
+          <section class="form-panel" aria-labelledby="taxi-closed-title">
+            <h2 id="taxi-closed-title">Reservaties gesloten</h2>
+            <p class="form-intro">De online reservaties voor Rotary Royal zijn gesloten. Heb je al een taxi geboekt? Je reservatie blijft geldig.</p>
+            <p>Heb je een vraag of wil je een bestaande reservatie wijzigen? Mail naar <a href="mailto:info@rotaractgaasbeek.be">info@rotaractgaasbeek.be</a> en vermeld je boekingsnummer.</p>
           </section>
           <aside class="taxi-sidebar taxi-sidebar--rates" id="ritprijs" aria-labelledby="ritprijs-title">
             <p class="eyebrow">Tarieven</p>
             <h2 id="ritprijs-title">Wat kost het?</h2>
-            <p class="taxi-sidebar__lead">Je betaalt <strong>per adres, niet per persoon</strong>. Heen en terug zijn twee afzonderlijke ritten. Voor meerdere adressen boek je apart.</p>
+            <p class="taxi-sidebar__lead">Je betaalt <strong>per adres, niet per persoon</strong>. Heen en terug zijn twee afzonderlijke ritten.</p>
             <div class="taxi-rates">
               <div class="taxi-rate-item">
                 <p class="taxi-rate">€10</p>
@@ -183,7 +100,7 @@
                 <p><strong>Na de eerste 5 km</strong><br>Per bijkomende kilometer over de weg.</p>
               </div>
             </div>
-            <p class="taxi-sidebar__note">De prijsberekening in het formulier is een schatting. Door wegenwerken, omleidingen of andere omstandigheden kan de eindprijs afwijken.</p>
+            <p class="taxi-sidebar__note">Door wegenwerken, omleidingen of andere omstandigheden kan de eindprijs afwijken.</p>
           </aside>
           <aside class="taxi-sidebar taxi-sidebar--practical" aria-labelledby="taxi-practical-title">
             <p class="eyebrow">Goed om te weten</p>
@@ -191,10 +108,9 @@
             <ul class="taxi-sidebar__list">
               <li><strong>Waar en wanneer?</strong> Vrijdag 20 november 2026 vanaf 19.00 uur in Krekelhof Gooik, Drie Egyptenbaan 11, 1755 Gooik.</li>
               <li><strong>Terug naar huis?</strong> Onze chauffeurs zijn er de hele avond. Je kiest zelf wanneer je vertrekt; het kan even wachten zijn.</li>
-              <li><strong>Vooraf boeken loont.</strong> Je kunt ook op de avond zelf een taxi vragen, maar dan betaal je meer. We spreken de toeslag vooraf af; vooraf geboekte ritten krijgen voorrang.</li>
+              <li><strong>Taxi nodig op de avond zelf?</strong> Vraag ter plaatse naar de beschikbaarheid. Vooraf geboekte ritten krijgen voorrang. We spreken de toeslag vóór vertrek af.</li>
               <li><strong>Met de auto gekomen?</strong> Als je niet meer mag rijden, brengen we je thuis. Zaterdagochtend 21 november kunnen we je voor hetzelfde bedrag als de thuisrit terug naar je wagen brengen.</li>
             </ul>
-            <p class="taxi-sidebar__note">Boeking wijzigen? Mail je boekingsnummer naar <a href="mailto:info@rotaractgaasbeek.be">info@rotaractgaasbeek.be</a>.</p>
           </aside>
         </div>
       </section>
@@ -208,7 +124,5 @@
       </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/rotary-royal-deadline.js" defer></script>
-    <script src="assets/js/taxi.js?v=20260928-no-pickup-time" defer></script>
   </body>
 </html>

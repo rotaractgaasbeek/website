@@ -77,4 +77,9 @@ function taxiHandler(action) {
   };
 }
 
-module.exports = { taxiHandler, normalize, validate };
+function closedTaxiBooking(request, response) {
+  response.setHeader('Cache-Control', 'no-store');
+  return response.status(410).json({ ok: false, message: 'De online reservaties voor Rotary Royal zijn gesloten.' });
+}
+
+module.exports = { taxiHandler, closedTaxiBooking, normalize, validate };
