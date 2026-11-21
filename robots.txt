@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /_vercel/
 
 Sitemap: https://www.rotaractgaasbeek.be/sitemap.xml

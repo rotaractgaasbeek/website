@@ -1,0 +1,7 @@
+/* Keep the existing menu and useful links accessible when JavaScript is disabled. */
+.calendar-nav { display: none; }
+@media (max-width: 920px) {
+  .nav { height: auto; min-height: 76px; flex-wrap: wrap; padding-block: 1rem; }
+  .nav__toggle { display: none; }
+  .nav__links { position: static; display: grid; box-shadow: none; }
+}

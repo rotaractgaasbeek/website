@@ -25,9 +25,9 @@ test('club, membership and about pages have distinct search intent and valid str
   assert.match(contact, /<title>Rotaract lid worden \| Gaasbeek Pajottenland<\/title>/);
   assert.match(contact, /Hoe kan ik lid worden van Rotaract Gaasbeek Pajottenland\?/);
   assert.match(contact, /href="contact\.html\?onderwerp=lid-worden#contactformulier"/);
-  assert.equal(structuredData(contact)['@type'], 'ContactPage');
+  assert.ok(structuredData(contact)['@graph'].some(item => item['@type'] === 'ContactPage'));
   assert.match(about, /<h2 class="section-title">Wat is Rotaract\?<\/h2>/);
-  assert.equal(structuredData(about)['@type'], 'AboutPage');
+  assert.ok(structuredData(about)['@graph'].some(item => item['@type'] === 'AboutPage'));
 });
 
 test('the sitemap lists canonical indexable pages and honest modification dates', () => {
@@ -39,7 +39,7 @@ test('the sitemap lists canonical indexable pages and honest modification dates'
     const filename = pathname === '/' ? 'index.html' : pathname.slice(1);
     assert.match(read(filename), new RegExp(`<link rel="canonical" href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`));
   }
-  assert.equal((sitemap.match(/<lastmod>2026-10-11<\/lastmod>/g) || []).length, 3);
+  assert.equal((sitemap.match(/<lastmod>2026-11-19<\/lastmod>/g) || []).length, urls.length);
   assert.doesNotMatch(sitemap, /<changefreq>|<priority>|2026-09-16/);
   assert.equal((read('ticket-bedankt.html').match(/<meta name="robots"/g) || []).length, 1);
 });

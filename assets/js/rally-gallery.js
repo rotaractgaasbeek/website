@@ -1,11 +1,12 @@
 (() => {
   const lightbox = document.querySelector("[data-rally-lightbox]");
-  if (typeof lightbox.showModal !== "function") return;
+  if (!lightbox || typeof lightbox.showModal !== "function") return;
 
   const links = [...document.querySelectorAll(".rally-gallery__item a")];
   const navigation = lightbox.querySelector("[data-rally-photo-navigation]");
   const count = lightbox.querySelector("[data-rally-photo-count]");
   const photo = document.createElement("img");
+  photo.decoding = "async";
   navigation.before(photo);
   let openingLink;
   let currentIndex = 0;
@@ -38,6 +39,6 @@
   });
 
   lightbox.addEventListener("close", () => {
-    openingLink.focus({ preventScroll: true });
+    openingLink?.focus({ preventScroll: true });
   });
 })();

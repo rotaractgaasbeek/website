@@ -16,5 +16,8 @@
   ],
   "theme_color": "#D41367",
   "background_color": "#ffffff",
-  "display": "standalone"
+  "display": "standalone",
+  "lang": "nl-BE",
+  "start_url": "/",
+  "scope": "/"
 }

@@ -40,6 +40,7 @@ img,
 svg {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 a {
@@ -185,7 +186,8 @@ textarea {
 }
 
 .nav__link:hover,
-.nav__link[aria-current="page"] {
+.nav__link[aria-current="page"],
+.nav__link[aria-current="location"] {
   color: var(--cranberry);
   background: var(--cranberry-soft);
 }
@@ -1238,7 +1240,7 @@ textarea {
   background: #EEF1F5;
 }
 
-.event-card h2 {
+.event-card h3 {
   margin: 0;
   line-height: 1.1;
   font-size: clamp(1.35rem, 2.6vw, 2.15rem);
@@ -1455,7 +1457,8 @@ textarea {
 }
 
 .calendar-board span,
-.calendar-board button {
+.calendar-board button,
+.calendar-board a {
   min-height: 56px;
   display: grid;
   place-items: center;
@@ -3011,7 +3014,8 @@ textarea {
   }
 
   .calendar-board span,
-  .calendar-board button {
+  .calendar-board button,
+  .calendar-board a {
     min-height: 44px;
   }
 
@@ -3185,4 +3189,13 @@ body:has(.site-dialog[open]) {
 
 @media (max-width: 600px) {
   .rally-gallery { columns: 1; }
+}
+
+/* Keyboard access and motion preferences do not change the normal design. */
+:focus-visible { outline: 3px solid var(--cranberry); outline-offset: 4px; }
+#main:focus { outline: none; }
+.agenda-item { scroll-margin-top: 96px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

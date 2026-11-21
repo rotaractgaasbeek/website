@@ -2,14 +2,29 @@
 
 Statische meerpagina-website voor Rotaract Gaasbeek Pajottenland.
 
-## Pagina's
+## Pagina's en ontwikkeling
 
-- `index.html`
-- `events.html`
-- `over-ons.html`
-- `kalender.html`
-- `contact.html`
-- `taxi-service.html`
+De 13 bestaande HTML-pagina's blijven behouden; 11 publieke canonieke pagina's
+staan in de sitemap. De twee bevestigingspagina's blijven `noindex`.
+
+Node.js 22 of nieuwer, zonder externe npm-afhankelijkheden:
+
+```sh
+npm test
+npm run build
+python3 scripts/audit-seo.py
+npm run preview
+```
+
+De Vercel-build publiceert uitsluitend `public/`, met de bestaande serverfuncties
+onder `api/`. Broncode, tests en installatiedocumenten worden niet als statische
+pagina's gepubliceerd. De build ververst JSON-LD en kalenderinhoud op basis van
+de Belgische datum. Met `node scripts/build.cjs --write` kunnen ook de bronpagina's
+worden ververst. De oorspronkelijke afbeeldingen blijven bestaan; HTML verwijst
+naar de geoptimaliseerde responsieve varianten.
+
+Het volledige resultaat en de nog uit te voeren live controles staan in
+[SEO-GEO-AUDIT.md](SEO-GEO-AUDIT.md).
 
 ## Taxi Service
 
