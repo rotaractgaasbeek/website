@@ -1,0 +1,43 @@
+.taxi-recap__beneficiary {
+  border-left: 3px solid var(--cranberry);
+  background: #fdf2f7;
+  padding: .8rem 1rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.taxi-recap__beneficiary a {
+  color: #8d1248;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.taxi-recap__photos {
+  scroll-margin-top: 6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
+  gap: 1rem;
+}
+
+.taxi-recap__photos figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--line);
+}
+
+.taxi-recap__photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 640px) {
+  .taxi-recap__photos {
+    grid-template-columns: 1fr;
+  }
+
+  .taxi-recap__photos img {
+    height: auto;
+  }
+}

@@ -8,6 +8,11 @@ const origin = 'https://www.rotaractgaasbeek.be';
 const organizationId = `${origin}/#organization`;
 const websiteId = `${origin}/#website`;
 const publicFiles = ['index.html', 'events.html', 'impact.html', 'over-ons.html', 'kalender.html', 'contact.html', 'rally.html', 'openluchtcinema.html', 'taxi-service.html', 'transparantie.html', 'privacy.html', 'rally-bedankt.html', 'ticket-bedankt.html'];
+const holidayEnd = '2027-01-01T00:00:00+01:00';
+const holidayStyles = '<link rel="stylesheet" href="assets/css/holiday-decor.css">';
+const holidayBrandStyles = '<link rel="stylesheet" href="assets/css/holiday-brand.css">';
+const holidayContentStyles = '<link rel="stylesheet" href="assets/css/holiday-content.css">';
+const holidayScript = '<script defer src="assets/js/holiday-decor.js"></script>';
 
 const organization = {
   '@type': 'NGO', '@id': organizationId,
@@ -23,7 +28,7 @@ const organization = {
 const website = { '@type': 'WebSite', '@id': websiteId, url: `${origin}/`, name: organization.name, alternateName: 'Rotaract Gaasbeek-Pajottenland', publisher: { '@id': organizationId }, inLanguage: 'nl-BE' };
 const plainText = text => text.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
 
-function graphFor(html, filename) {
+function graphFor(html, filename, now = new Date()) {
   const url = `${origin}/${filename === 'index.html' ? '' : filename}`;
   const name = plainText(html.match(/<title>(.*?)<\/title>/s)[1]);
   const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
@@ -62,8 +67,30 @@ function graphFor(html, filename) {
     graph.push(event);
     page.mainEntity = { '@id': event['@id'] };
   }
+  if (filename === 'events.html' && html.includes('id="kerstcorrida"')) {
+    const standUrl = `${origin}/${calendar.kerstcorrida.href}`;
+    const stand = {
+      '@type': 'Event',
+      '@id': standUrl,
+      url: standUrl,
+      name: 'Rotaract-stand op de Kerstcorrida in Lennik',
+      startDate: calendar.kerstcorrida.startDate,
+      description: 'Brusselse wafels, chocolademelk, jenever en nageltje klop aan de Rotaract-stand, ten voordele van Sint-Franciscus.',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      image: `${origin}/assets/images/photos/kerstcorrida-2026/affiche.jpg`,
+      location: {
+        '@type': 'Place',
+        name: 'Andreas Masiusplein',
+        address: { '@type': 'PostalAddress', streetAddress: 'Andreas Masiusplein', postalCode: '1750', addressLocality: 'Lennik', addressRegion: 'Vlaams-Brabant', addressCountry: 'BE' },
+      },
+      organizer: { '@id': organizationId },
+    };
+    if (calendar.brusselsDate(now) <= calendar.kerstcorrida.date) stand.eventStatus = 'https://schema.org/EventScheduled';
+    graph.push(stand);
+    page.mentions = { '@id': standUrl };
+  }
   if (filename === 'taxi-service.html') {
-    const service = { '@type': 'Service', '@id': `${url}#service`, name: 'Taxi Service voor Rotary Royal', serviceType: 'Vervoer door vrijwilligers voor Rotary Royal op 20 november 2026', url, description: 'Vervoer van en naar Krekelhof Gooik door Rotaract Gaasbeek Pajottenland. Online reservaties gesloten.', provider: { '@id': organizationId }, areaServed: { '@type': 'Place', name: 'Krekelhof Gooik', address: { '@type': 'PostalAddress', streetAddress: 'Drie Egyptenbaan 11', postalCode: '1755', addressLocality: 'Gooik', addressCountry: 'BE' } } };
+    const service = { '@type': 'Service', '@id': `${url}#service`, name: 'Taxi Service voor Rotary Royal', serviceType: 'Vervoer door vrijwilligers voor Rotary Royal op 20 november 2026', url, description: 'Terugblik op het vervoer dat vrijwilligers van Rotaract Gaasbeek Pajottenland verzorgden voor Rotary Royal in Krekelhof Gooik op 20 november 2026. De volledige winst van de taxidienst gaat naar Scholen Sint-Franciscus.', provider: { '@id': organizationId }, areaServed: { '@type': 'Place', name: 'Krekelhof Gooik', address: { '@type': 'PostalAddress', streetAddress: 'Drie Egyptenbaan 11', postalCode: '1755', addressLocality: 'Gooik', addressCountry: 'BE' } } };
     graph.push(service);
     page.mainEntity = { '@id': service['@id'] };
     page.temporalCoverage = '2026-11-20/2026-11-21';
@@ -75,24 +102,78 @@ function graphFor(html, filename) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+function setEventCopyForStatus(html, status) {
+  const archived = status === 'Afgelopen event';
+  return html.replace(/(<span\b[^>]*\bdata-event-status\b[^>]*>)[^<]*(<\/span>)/, (_, opening, closing) => {
+    const badge = opening.replace(/class="([^"]*)"/, (_, classNames) => {
+      const classes = classNames.split(/\s+/).filter(name => name && name !== 'tag--muted');
+      if (archived) classes.push('tag--muted');
+      return `class="${classes.join(' ')}"`;
+    });
+    return `${badge}${status}${closing}`;
+  }).replace(/<[a-z][\w-]*\b[^>]*\bdata-event-(upcoming|archived)\b[^>]*>/gi, (tag, state) => {
+    const visible = archived === (state === 'archived');
+    const clean = tag.replace(/\s+hidden(?=[\s>])/, '');
+    return visible ? clean : `${clean.slice(0, -1)} hidden>`;
+  });
+}
+
+function renderKerstcorridaCard(html, now) {
+  const card = html.match(/<!-- kerstcorrida:card -->([\s\S]*?)<!-- \/kerstcorrida:card -->/);
+  if (!card) return html;
+  const status = calendar.status(calendar.kerstcorrida.date, now);
+  const pastMarker = '<!-- past-events -->';
+  const pastPosition = html.indexOf(pastMarker);
+  if (pastPosition === -1 || card.index > pastPosition) return html;
+
+  const updated = setEventCopyForStatus(card[0], status);
+  if (status !== 'Afgelopen event') return html.replace(card[0], () => updated);
+
+  const archived = html.replace(card[0], '').replace(pastMarker, () => `${pastMarker}${updated}`);
+  const upcoming = archived.slice(archived.indexOf('data-upcoming-events'), archived.indexOf('data-no-upcoming'));
+  return /class="(?:[^"\n]*\s)?event-card[\s"]/.test(upcoming) ? archived : archived.replace('data-no-upcoming hidden', 'data-no-upcoming');
+}
+
+function addHolidayDecor(html, now) {
+  // The committed HTML and freshly built output can both act as build input.
+  const clean = html
+    .replace(/<span class="holiday-wordmark">(<img\b[^>]+>)<\/span>/g, '$1')
+    .replace(/(<html\b[^>]*?) class="holiday-season" data-holiday-until="[^"]+"/, '$1')
+    .replace(`\n    ${holidayStyles}`, '')
+    .replace(`\n    ${holidayBrandStyles}`, '')
+    .replace(`\n    ${holidayContentStyles}`, '')
+    .replace(`\n    ${holidayScript}`, '');
+  if (now.getTime() >= Date.parse(holidayEnd)) return clean;
+
+  const styles = [holidayStyles];
+  if (clean.includes('class="brand__logo"')) styles.push(holidayBrandStyles);
+  if (/\b(?:taxi-recap__photos|join-invite)\b/.test(clean)) styles.push(holidayContentStyles);
+  return clean
+    .replace(/<img class="(?:brand__logo|footer-logo)"[^>]*>/g, img => `<span class="holiday-wordmark">${img}</span>`)
+    .replace(/<html\b[^>]*>/, tag => `${tag.slice(0, -1)} class="holiday-season" data-holiday-until="${holidayEnd}">`)
+    .replace('<link rel="stylesheet" href="assets/css/styles.css">', base => `${base}\n    ${styles.join('\n    ')}\n    ${holidayScript}`);
+}
+
 function enhance(html, filename, now = new Date()) {
+  html = addHolidayDecor(html, now);
   if (filename === 'kalender.html') {
     const [year, month] = calendar.brusselsDate(now).split('-').map(Number);
     const rendered = calendar.renderMonth(year, month - 1, now);
     for (const key of ['title', 'board', 'agenda']) html = html.replace(new RegExp(`(<!-- calendar:${key} -->)[\\s\\S]*?(<!-- /calendar:${key} -->)`), (_, start, end) => `${start}${rendered[key]}${end}`);
   }
-  if (filename === 'events.html' && calendar.brusselsDate(now) > '2026-11-20') {
-    const card = html.match(/<!-- rotary-royal:card -->([\s\S]*?)<!-- \/rotary-royal:card -->/);
-    if (card) {
-      const archived = card[1].replace(/Opkomend event/g, 'Afgelopen event').replace('class="tag"', 'class="tag tag--muted"').replace('Vervoer van en naar Rotary Royal in Krekelhof Gooik.', 'Op 20 november 2026 hielpen we met vervoer van en naar Rotary Royal in Krekelhof Gooik.');
-      html = html.replace(card[0], '').replace('data-no-upcoming hidden', 'data-no-upcoming').replace('<!-- past-events -->', `<!-- past-events -->${archived}`);
+  if (filename === 'events.html') html = renderKerstcorridaCard(html, now);
+  if (['index.html', 'events.html', 'kalender.html'].includes(filename)) {
+    const status = calendar.status(calendar.kerstcorrida.date, now);
+    if (filename !== 'events.html') html = setEventCopyForStatus(html, status);
+    if (filename === 'index.html' && status === 'Afgelopen event') {
+      html = html.replace('href="events.html#kerstcorrida" data-holiday-main-link>Ontdek de Kerstcorrida', 'href="events.html" data-holiday-main-link>Bekijk onze events');
+    }
+    if (filename === 'index.html' && now.getTime() >= Date.parse(holidayEnd)) {
+      html = html.replace('data-holiday-feature>', 'data-holiday-feature hidden>');
     }
   }
-  if (filename === 'taxi-service.html' && calendar.brusselsDate(now) > '2026-11-21') {
-    html = html.replace('Taxi Service · 20 november 2026', 'Afgelopen · 20 november 2026').replace('Je reservatie blijft geldig.', 'Deze editie is afgelopen.').replace('Heb je al een taxi geboekt?', 'De Taxi Service vond plaats op 20 november 2026.');
-  }
   if (/name="robots" content="noindex/.test(html)) return html;
-  const json = JSON.stringify(graphFor(html, filename), null, 2).replace(/</g, '\\u003c');
+  const json = JSON.stringify(graphFor(html, filename, now), null, 2).replace(/</g, '\\u003c');
   html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '');
   return html.replace('</head>', `  <script type="application/ld+json">\n${json}\n    </script>\n  </head>`);
 }

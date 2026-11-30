@@ -1,0 +1,67 @@
+.holiday-wordmark {
+  display: contents;
+}
+
+@media screen and (forced-colors: none) {
+  /* The official lettering sits between the folded boughs and their faceted lights. */
+  .holiday-season .holiday-wordmark {
+    display: grid;
+    grid-template-areas: "wordmark";
+    isolation: isolate;
+  }
+
+  .holiday-season .brand .holiday-wordmark {
+    flex: 0 0 auto;
+  }
+
+  /* The last loop of lights runs under the local part of the lock-up. */
+  .holiday-season .brand__local {
+    position: relative;
+  }
+
+  .holiday-season .brand__local::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto .65rem;
+    height: 9px;
+    background: url("../images/holiday/kerstlichtsnoer.svg") left top / 98px auto repeat-x;
+    pointer-events: none;
+  }
+
+  .holiday-season .site-footer .holiday-wordmark {
+    width: min(220px, 100%);
+    margin-bottom: 1rem;
+  }
+
+  .holiday-season .holiday-wordmark > img {
+    grid-area: wordmark;
+    z-index: 1;
+    margin: 0;
+  }
+
+  .holiday-season .holiday-wordmark::before,
+  .holiday-season .holiday-wordmark::after {
+    content: "";
+    grid-area: wordmark;
+    /* Eight units of bleed around the 380-unit mark keep the fir tips intact. */
+    margin: -2.105263%;
+    background: center / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+
+  .holiday-season .holiday-wordmark::before {
+    background-image: url("../images/holiday/brand-wire.svg");
+  }
+
+  .holiday-season .holiday-wordmark::after {
+    z-index: 2;
+    background-image: url("../images/holiday/brand-trimmings.svg");
+  }
+}
+
+/* Give the wreath its own few pixels as soon as the mobile header has room. */
+@media screen and (max-width: 640px) and (forced-colors: none) {
+  .holiday-season .brand__logo {
+    width: clamp(112px, calc(25vw + 32px), 132px);
+  }
+}

@@ -1,0 +1,174 @@
+.holiday-page {
+  --holiday-red: #992650;
+  --holiday-green: #234f40;
+  --holiday-paper: #faf6ea;
+  --holiday-brass: #dbb977;
+}
+
+[data-event-upcoming][hidden],
+[data-event-archived][hidden],
+[data-holiday-feature][hidden] {
+  display: none;
+}
+
+.holiday-feature__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.holiday-feature__copy {
+  max-width: 39rem;
+}
+
+.holiday-feature .lead {
+  margin: 1.05rem 0 0;
+  max-width: 50ch;
+}
+
+.holiday-feature__detail {
+  margin: 1rem 0 0;
+}
+
+.holiday-poster {
+  display: block;
+  width: min(100%, 350px);
+  margin-inline: auto;
+  border-radius: 2px;
+}
+
+.holiday-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
+.holiday-poster:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 6px;
+}
+
+.holiday-event {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 36%);
+  scroll-margin-top: 6rem;
+}
+
+.holiday-event .event-card__content {
+  padding: clamp(1.35rem, 4vw, 3rem);
+}
+
+.holiday-event .event-card__action {
+  width: fit-content;
+}
+
+.holiday-event__art {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  background: var(--mist);
+}
+
+.holiday-event__art .holiday-poster {
+  max-width: 270px;
+}
+
+.holiday-calendar-invite {
+  margin: 0 0 1.25rem;
+  padding: .8rem 1rem;
+}
+
+@media screen and (forced-colors: none) {
+  .holiday-season .holiday-feature {
+    color: var(--holiday-green);
+    padding-block: clamp(3.5rem, 6vw, 5rem);
+    background-color: var(--holiday-paper);
+    border-block-end: 1px solid #e6decb;
+  }
+
+  .holiday-season .holiday-feature .eyebrow,
+  .holiday-season .holiday-feature__detail strong,
+  .holiday-season .holiday-event .event-card__action,
+  .holiday-season .holiday-calendar-invite strong {
+    color: var(--holiday-red);
+  }
+
+  .holiday-season .holiday-feature .section-title { color: inherit; }
+  .holiday-season .holiday-feature .lead { color: #414b44; }
+  .holiday-season .holiday-button {
+    color: #fffaf0;
+    background: var(--holiday-green);
+    border-color: var(--holiday-green);
+  }
+  .holiday-season .holiday-button:hover { background: #396a52; }
+
+  /* Two folded mounts grip opposite edges of the original paper affiche. */
+  .holiday-season .holiday-poster {
+    position: relative;
+    color: var(--holiday-red);
+    box-shadow: 0 0 0 1px #bdae91, 1px 3px 6px #44351825;
+  }
+
+  .holiday-season .holiday-poster::before,
+  .holiday-season .holiday-poster::after {
+    content: "";
+    position: absolute;
+    width: clamp(18px, 2vw, 25px);
+    aspect-ratio: 1;
+    background: linear-gradient(45deg, #aa8652 48%, var(--holiday-brass) 50%, #ead3a8 100%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    pointer-events: none;
+  }
+
+  .holiday-season .holiday-poster::before { top: -3px; left: -3px; }
+  .holiday-season .holiday-poster::after { right: -3px; bottom: -3px; rotate: 180deg; }
+
+  /* The invitation has a tied sprig tucked over its upper right edge. */
+  .holiday-season .holiday-feature .holiday-poster::before {
+    inset: 0 -7px auto auto;
+    width: 55%;
+    aspect-ratio: 260 / 106;
+    transform: translateY(-42%);
+    clip-path: none;
+    background: url("../images/holiday/kersttak-affiche.svg") center / contain no-repeat;
+  }
+  .holiday-season .holiday-feature .holiday-poster::after {
+    right: auto;
+    left: -3px;
+    rotate: -90deg;
+  }
+
+  .holiday-season .holiday-event {
+    border-color: #dbd3c3;
+    background: var(--holiday-paper);
+  }
+
+  .holiday-season .holiday-event h3 { color: var(--holiday-green); }
+  .holiday-season .holiday-event__art {
+    color: var(--holiday-green);
+    background: #e6e9de;
+  }
+
+  .holiday-season .holiday-calendar-invite {
+    border-inline-start: 3px solid var(--holiday-red);
+    background: var(--holiday-paper);
+  }
+
+  .holiday-season .calendar-board .is-kerstcorrida,
+  .holiday-season .agenda-item--kerstcorrida .agenda-item__date {
+    color: #fffaf0;
+    background: linear-gradient(135deg, #3c634f 0 10px, var(--holiday-green) 10px);
+  }
+}
+
+@media (max-width: 700px) {
+  .holiday-feature__grid,
+  .holiday-event {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .holiday-feature__grid {
+    row-gap: 2.85rem;
+  }
+}

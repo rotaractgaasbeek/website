@@ -1,0 +1,39 @@
+@media screen and (forced-colors: none) {
+  /* A folded edge binds the invitation in the club colours. */
+  .holiday-season .join-invite {
+    border-color: #dfd6c6;
+    background:
+      linear-gradient(165deg, #ab345e 0 42%, #92294f 42% 76%, #a43259 76%) left / 5px 100% no-repeat,
+      #fffdf8;
+  }
+
+  /* A single mat holds the two photographs from the taxi evening. */
+  .holiday-season .taxi-recap__photos {
+    --mat-width: clamp(.45rem, 1vw, .75rem);
+    padding: var(--mat-width);
+    gap: var(--mat-width);
+    border: 1px solid #d8cdbb;
+    border-radius: var(--radius);
+    background-color: #faf6ea;
+  }
+
+  .holiday-season .taxi-recap__photos figure {
+    position: relative;
+    border-radius: 2px;
+  }
+
+  .holiday-season .taxi-recap__photos figure:first-child::before,
+  .holiday-season .taxi-recap__photos figure:last-child::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 21px;
+    aspect-ratio: 1;
+    background: conic-gradient(from 220deg at 48% 48%, #dbb977 0 45%, #f0d7a1 45% 78%, #b19366 78%);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    pointer-events: none;
+  }
+
+  .holiday-season .taxi-recap__photos figure:first-child::before { top: 0; left: 0; }
+  .holiday-season .taxi-recap__photos figure:last-child::after { right: 0; bottom: 0; transform: rotate(180deg); }
+}

@@ -31,5 +31,23 @@ test('month rendering includes working day links, unique agenda IDs and only kno
   const september = calendar.renderMonth(2026, 8, now);
   assert.match(september.agenda, /href="rally.html"/);
   assert.doesNotMatch(september.agenda, /Opkomend event/);
-  assert.equal(calendar.monthItems(2026, 11, now).length, 1);
+  assert.equal(calendar.monthItems(2027, 0, now).length, 1);
+});
+
+test('the Kerstcorrida stand links to the event with its local time and venue', () => {
+  const before = new Date('2026-11-30T12:00:00Z');
+  const december = calendar.renderMonth(2026, 11, before);
+  assert.equal((december.board.match(/is-kerstcorrida/g) || []).length, 1);
+  assert.match(december.agenda, /class="agenda-item agenda-item--kerstcorrida" id="agenda-2026-12-18-0"/);
+  assert.match(december.agenda, /class="agenda-item" id="agenda-2026-12-18-1"/);
+  const followingMonth = calendar.renderMonth(2027, 0, before);
+  assert.doesNotMatch(followingMonth.board + followingMonth.agenda, /kerstcorrida/i);
+  assert.match(december.board, /href="#agenda-2026-12-18-0" aria-label="Kerstcorrida in Lennik en Maandelijkse bijeenkomst op 18 december 2026"/);
+  assert.match(december.agenda, /datetime="2026-12-18T18:00:00\+01:00"/);
+  assert.match(december.agenda, /href="events\.html#kerstcorrida"/);
+  assert.match(december.agenda, /Andreas Masiusplein, 1750 Lennik/);
+  assert.match(december.agenda, /Sint-Franciscus/);
+  const past = calendar.renderMonth(2026, 11, new Date('2026-12-18T23:30:00Z'));
+  assert.match(past.agenda, /Afgelopen event/);
+  assert.match(past.agenda, /was ten voordele van Sint-Franciscus/);
 });

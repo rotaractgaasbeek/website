@@ -317,10 +317,17 @@ test('taxi details flank the closure notice on wide screens and follow it on sma
   assert.match(css, /@media \(min-width: 1100px\)[\s\S]*?grid-template-areas: "rates form practical"/);
 });
 
-test('the public taxi page shows the closure and does not offer the form or reminder', () => {
+test('the public taxi page shows the Rotary Royal recap and does not offer a reservation form', () => {
   const page = fs.readFileSync(path.join(__dirname, '../taxi-service.html'), 'utf8');
   assert.match(page, /id="taxi-closed-title">Reservaties gesloten<\/h2>/);
-  assert.match(page, /Je reservatie blijft geldig\./);
+  assert.match(page, /De taxidienst voor Rotary Royal 2026 is afgelopen\./);
+  assert.match(page, /Zo verliep onze taxiavond/);
+  assert.match(page, /De volledige winst van onze taxidienst die avond gaat naar <a [^>]+>Scholen Sint-Franciscus<\/a>/);
+  assert.match(page, /id="fotos"/);
+  assert.doesNotMatch(page, /Bekijk de foto[’']s/i);
+  assert.match(page, /src="assets\/images\/photos\/taxi-royal-2026\/wagens\.webp"/);
+  assert.match(page, /src="assets\/images\/photos\/taxi-royal-2026\/sfeer\.webp"/);
+  assert.doesNotMatch(page, /Je reservatie blijft geldig\./);
   assert.doesNotMatch(page, /data-taxi-form|\/api\/taxi-booking|rotary-royal-deadline\.js/);
 });
 

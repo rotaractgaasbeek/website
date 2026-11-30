@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 640" preserveAspectRatio="none">
+  <!-- Transparent planes share edges with the photograph and with the paper section below it. -->
+  <path fill="#8faf98" opacity=".15" d="M0 0h282L0 130Z"/>
+  <path fill="#486e5c" opacity=".22" d="m0 130 282-130-132 113L0 185Z"/>
+  <path fill="#d3bc8d" opacity=".12" d="M1080 0h215l145 141Z"/>
+  <path fill="#a5bba4" opacity=".16" d="m1295 0 145 0v141Z"/>
+  <path fill="#326650" opacity=".29" d="m1440 141-130-43 130 188Z"/>
+  <path fill="#426653" opacity=".29" d="m1440 352-72 158-149 130h221Z"/>
+  <path fill="#a8baa4" opacity=".18" d="m1368 510 72-158v154l-99 134Z"/>
+  <path fill="#a1325c" opacity=".24" d="m1440 506-99 134h99Z"/>
+  <path fill="#b9bd9a" opacity=".12" d="m1219 640 149-130-27 130Z"/>
+  <path fill="#d6b87c" opacity=".12" d="m0 472 169 168H0Z"/>
+  <path fill="#8c3555" opacity=".24" d="M0 551 169 640H0Z"/>
+</svg>

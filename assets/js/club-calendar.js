@@ -6,12 +6,24 @@
   "use strict";
 
   const months = ["Januari", "Februari", "Maart", "April", "Mei", "Juni", "Juli", "Augustus", "September", "Oktober", "November", "December"];
+  const kerstcorridaStart = "2026-12-18T18:00:00+01:00";
+  const kerstcorrida = {
+    title: "Kerstcorrida in Lennik",
+    date: kerstcorridaStart.slice(0, 10),
+    startDate: kerstcorridaStart,
+    description: "Aan onze stand vind je zelfgemaakte Brusselse wafels, chocolademelk, jenever en nageltje klop. Ten voordele van Sint-Franciscus.",
+    pastDescription: "Onze stand op de Kerstcorrida met zelfgemaakte Brusselse wafels, chocolademelk, jenever en nageltje klop was ten voordele van Sint-Franciscus.",
+    time: "Vanaf 18 uur",
+    location: "Andreas Masiusplein, 1750 Lennik",
+    href: "events.html#kerstcorrida",
+  };
   // Only published dates and locations. Undated plans are never generated as events.
   const events = [
     { title: "Kidsday", date: "2026-05-25", description: "Een toffe feestdag met kinderen die opgroeien in kwetsbare omstandigheden.", time: "Overdag", location: "Wordt meegedeeld aan deelnemers" },
     { title: "Openluchtcinema", date: "2026-08-16", description: "Een filmavond in de Dekenijtuin in Lennik, ten voordele van VZW De Poel.", time: "Films om 19u en 22u", location: "Dekenijtuin in Lennik", href: "openluchtcinema.html" },
     { title: "RAC GP", date: "2026-09-06", description: "Oldtimer- en GT-rally voor het internaatsfonds met Sint-Jozefscollege Aalst. Bekijk de terugblik en foto's.", time: "Vanaf 8u", location: "Start bij Brouwerij Lindemans, BBQ aan het Gravenhof in Beersel", href: "rally.html" },
-    { title: "Taxi Service voor Rotary Royal", date: "2026-11-20", description: "Vervoer van en naar Rotary Royal in Krekelhof Gooik. De online reservaties zijn gesloten.", time: "Event om 19u", location: "Krekelhof Gooik", href: "taxi-service.html" },
+    { title: "Taxi Service voor Rotary Royal", date: "2026-11-20", description: "Terugblik op de taxidienst van Rotaract voor Rotary Royal in Krekelhof Gooik.", time: "Event om 19u", location: "Krekelhof Gooik", href: "taxi-service.html" },
+    kerstcorrida,
   ];
 
   function brusselsDate(now = new Date()) {
@@ -32,9 +44,13 @@
   function monthItems(year, month, now = new Date()) {
     const prefix = `${year}-${String(month + 1).padStart(2, "0")}`;
     const meeting = { title: "Maandelijkse bijeenkomst", date: `${prefix}-${thirdFriday(year, month)}`, description: "Clubwerking, projectupdates en nieuwe plannen. Elke derde vrijdag van de maand.", time: "20u", location: "Locatie wordt meegedeeld" };
-    return [meeting, ...events.filter(item => item.date.startsWith(prefix))]
+    return [...events.filter(item => item.date.startsWith(prefix)), meeting]
       .sort((a, b) => a.date.localeCompare(b.date))
-      .map(item => ({ ...item, label: status(item.date, now) }));
+      .map(item => {
+        const label = status(item.date, now);
+        const description = label === "Afgelopen event" && item.pastDescription ? item.pastDescription : item.description;
+        return { ...item, label, description };
+      });
   }
 
   const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
@@ -51,11 +67,12 @@
     for (let day = 1; day <= days; day++) {
       const date = `${prefix}-${String(day).padStart(2, "0")}`;
       const index = items.findIndex(item => item.date === date);
-      board += index < 0 ? `<span>${day}</span>` : `<a class="is-event" href="#agenda-${date}-${index}" aria-label="${escape(items.filter(item => item.date === date).map(item => item.title).join(' en '))} op ${day} ${months[month].toLowerCase()} ${year}">${day}</a>`;
+      const eventClass = date === kerstcorrida.date ? "is-event is-kerstcorrida" : "is-event";
+      board += index < 0 ? `<span>${day}</span>` : `<a class="${eventClass}" href="#agenda-${date}-${index}" aria-label="${escape(items.filter(item => item.date === date).map(item => item.title).join(' en '))} op ${day} ${months[month].toLowerCase()} ${year}">${day}</a>`;
     }
     for (let day = 1; day <= (7 - (offset + days) % 7) % 7; day++) board += `<span class="is-muted">${day}</span>`;
-    const agenda = items.map((item, index) => `<article class="agenda-item" id="agenda-${item.date}-${index}" tabindex="-1">
-      <div class="agenda-item__date"><time datetime="${item.date}">${Number(item.date.slice(8))}<small>${months[month].slice(0, 3).toLowerCase()}</small></time></div>
+    const agenda = items.map((item, index) => `<article class="agenda-item${item.href === kerstcorrida.href ? ' agenda-item--kerstcorrida' : ''}" id="agenda-${item.date}-${index}" tabindex="-1">
+      <div class="agenda-item__date"><time datetime="${item.startDate || item.date}">${Number(item.date.slice(8))}<small>${months[month].slice(0, 3).toLowerCase()}</small></time></div>
       <div><span class="tag${item.label === 'Afgelopen event' ? ' tag--muted' : ''}">${item.label}</span>
         <h3>${item.href ? `<a href="${item.href}">${escape(item.title)}</a>` : escape(item.title)}</h3>
         <p>${escape(item.description)}</p>
@@ -64,5 +81,5 @@
     return { title: `${months[month]} ${year}`, board, agenda };
   }
 
-  return { events, brusselsDate, thirdFriday, status, monthItems, renderMonth };
+  return { events, kerstcorrida, brusselsDate, thirdFriday, status, monthItems, renderMonth };
 });

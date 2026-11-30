@@ -1,0 +1,43 @@
+@media screen and (forced-colors: none) {
+  .holiday-season {
+    --paper-jewels: url("../images/holiday/facet-pendants.svg");
+    --paper-planes: url("../images/holiday/photo-facets.svg");
+    --paper-lights: url("../images/holiday/kerstlichtsnoer.svg");
+  }
+
+  .holiday-season .brand__local { border-color: #d3b989; }
+
+  .holiday-season .site-footer {
+    position: relative;
+    border-top: 1px solid #768563;
+    background:
+      url("../images/holiday/content-facet-band.svg") center top / auto 13px repeat-x,
+      var(--paper-planes) center / 100% 100% no-repeat,
+      #162a25;
+  }
+
+  .holiday-season .site-footer::before {
+    content: "";
+    position: absolute;
+    inset: 10px 0 auto;
+    height: 29px;
+    background: var(--paper-lights) center top / 310px auto repeat-x;
+    pointer-events: none;
+  }
+
+  .holiday-season .site-footer::after {
+    content: "";
+    position: absolute;
+    inset: 10px 7px auto auto;
+    width: clamp(39px, 4vw, 65px);
+    aspect-ratio: 168 / 290;
+    background: var(--paper-jewels) center top / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .holiday-season .footer-grid {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(4.3rem, 6vw, 6rem);
+  }
+}

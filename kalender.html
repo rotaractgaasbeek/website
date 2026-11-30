@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl-BE">
+<html lang="nl-BE" class="holiday-season" data-holiday-until="2027-01-01T00:00:00+01:00">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,6 +33,10 @@
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/holiday-decor.css">
+    <link rel="stylesheet" href="assets/css/holiday-brand.css">
+    <script defer src="assets/js/holiday-decor.js"></script>
+    <link rel="stylesheet" href="assets/css/kerstcorrida.css">
     <script src="assets/js/google-tag-bootstrap.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18456720108"></script>
     <script defer src="assets/js/google-consent.js"></script>
@@ -143,12 +147,12 @@
 }
     </script>
   </head>
-  <body>
+  <body class="holiday-page">
     <a class="skip-link" href="#main">Naar inhoud</a>
     <header class="site-header">
       <nav class="nav" aria-label="Hoofdnavigatie">
         <a class="brand" href="/" aria-label="Rotaract Gaasbeek Pajottenland home">
-          <img class="brand__logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="(max-width: 755px) 136px, (max-width: 1055px) 18vw, 190px" width="760" height="242" decoding="async">
+          <span class="holiday-wordmark"><img class="brand__logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="(max-width: 755px) 136px, (max-width: 1055px) 18vw, 190px" width="760" height="242" decoding="async"></span>
           <span class="brand__local">Gaasbeek Pajottenland</span>
         </a>
         <button class="nav__toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-menu" data-nav-toggle><span class="nav__toggle-lines" aria-hidden="true"></span></button>
@@ -179,6 +183,7 @@
 
       <section class="section">
         <div class="wrap">
+          <p class="holiday-calendar-invite" data-event-upcoming><strong>Vrijdag 18 december vanaf 18 uur</strong> · <a class="text-link" href="events.html#kerstcorrida">Onze kerststand op de Kerstcorrida in Lennik</a></p>
           <div class="calendar-grid">
             <aside class="calendar-month" aria-label="Kalender per maand">
               <div class="calendar-month__head">
@@ -186,21 +191,21 @@
                 <h2 data-calendar-title aria-live="polite" aria-atomic="true"><!-- calendar:title -->November 2026<!-- /calendar:title --></h2>
                 <button class="calendar-nav" type="button" aria-label="Volgende maand" data-calendar-next>Volgende</button>
               </div>
-              <div class="calendar-board" data-calendar-board><!-- calendar:board --><span class="weekday">Ma</span><span class="weekday">Di</span><span class="weekday">Wo</span><span class="weekday">Do</span><span class="weekday">Vr</span><span class="weekday">Za</span><span class="weekday">Zo</span><span class="is-muted">26</span><span class="is-muted">27</span><span class="is-muted">28</span><span class="is-muted">29</span><span class="is-muted">30</span><span class="is-muted">31</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><a class="is-event" href="#agenda-2026-11-20-0" aria-label="Maandelijkse bijeenkomst en Taxi Service voor Rotary Royal op 20 november 2026">20</a><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span class="is-muted">1</span><span class="is-muted">2</span><span class="is-muted">3</span><span class="is-muted">4</span><span class="is-muted">5</span><span class="is-muted">6</span><!-- /calendar:board --></div>
+              <div class="calendar-board" data-calendar-board><!-- calendar:board --><span class="weekday">Ma</span><span class="weekday">Di</span><span class="weekday">Wo</span><span class="weekday">Do</span><span class="weekday">Vr</span><span class="weekday">Za</span><span class="weekday">Zo</span><span class="is-muted">26</span><span class="is-muted">27</span><span class="is-muted">28</span><span class="is-muted">29</span><span class="is-muted">30</span><span class="is-muted">31</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><a class="is-event" href="#agenda-2026-11-20-0" aria-label="Taxi Service voor Rotary Royal en Maandelijkse bijeenkomst op 20 november 2026">20</a><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span><span>28</span><span>29</span><span>30</span><span class="is-muted">1</span><span class="is-muted">2</span><span class="is-muted">3</span><span class="is-muted">4</span><span class="is-muted">5</span><span class="is-muted">6</span><!-- /calendar:board --></div>
             </aside>
             <div class="agenda" aria-label="Agenda" data-calendar-agenda><!-- calendar:agenda --><article class="agenda-item" id="agenda-2026-11-20-0" tabindex="-1">
       <div class="agenda-item__date"><time datetime="2026-11-20">20<small>nov</small></time></div>
-      <div><span class="tag">Opkomend event</span>
-        <h3>Maandelijkse bijeenkomst</h3>
-        <p>Clubwerking, projectupdates en nieuwe plannen. Elke derde vrijdag van de maand.</p>
-        <dl class="agenda-meta"><div><dt>Uur</dt><dd>20u</dd></div><div><dt>Plaats</dt><dd>Locatie wordt meegedeeld</dd></div></dl>
+      <div><span class="tag tag--muted">Afgelopen event</span>
+        <h3><a href="taxi-service.html">Taxi Service voor Rotary Royal</a></h3>
+        <p>Terugblik op de taxidienst van Rotaract voor Rotary Royal in Krekelhof Gooik.</p>
+        <dl class="agenda-meta"><div><dt>Uur</dt><dd>Event om 19u</dd></div><div><dt>Plaats</dt><dd>Krekelhof Gooik</dd></div></dl>
       </div></article>
 <article class="agenda-item" id="agenda-2026-11-20-1" tabindex="-1">
       <div class="agenda-item__date"><time datetime="2026-11-20">20<small>nov</small></time></div>
-      <div><span class="tag">Opkomend event</span>
-        <h3><a href="taxi-service.html">Taxi Service voor Rotary Royal</a></h3>
-        <p>Vervoer van en naar Rotary Royal in Krekelhof Gooik. De online reservaties zijn gesloten.</p>
-        <dl class="agenda-meta"><div><dt>Uur</dt><dd>Event om 19u</dd></div><div><dt>Plaats</dt><dd>Krekelhof Gooik</dd></div></dl>
+      <div><span class="tag tag--muted">Afgelopen event</span>
+        <h3>Maandelijkse bijeenkomst</h3>
+        <p>Clubwerking, projectupdates en nieuwe plannen. Elke derde vrijdag van de maand.</p>
+        <dl class="agenda-meta"><div><dt>Uur</dt><dd>20u</dd></div><div><dt>Plaats</dt><dd>Locatie wordt meegedeeld</dd></div></dl>
       </div></article><!-- /calendar:agenda --></div>
           </div>
         </div>
@@ -209,12 +214,13 @@
 
     <footer class="site-footer">
       <div class="footer-grid">
-        <div><img class="footer-logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="220px" width="760" height="242" decoding="async" loading="lazy"><h2>Rotaract Gaasbeek Pajottenland</h2><p>Jonge mensen, lokale impact en vriendschap in het Pajottenland.</p></div>
+        <div><span class="holiday-wordmark"><img class="footer-logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="220px" width="760" height="242" decoding="async" loading="lazy"></span><h2>Rotaract Gaasbeek Pajottenland</h2><p>Jonge mensen, lokale impact en vriendschap in het Pajottenland.</p></div>
         <div><h3>Navigatie</h3><div class="footer-links"><a href="/">Home</a><a href="events.html">Events</a><a href="impact.html">Onze impact</a><a href="over-ons.html">Over ons</a><a href="kalender.html">Kalender</a><a href="transparantie.html">Transparantie</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div></div>
         <div><h3>Contact</h3><div class="footer-links"><a href="mailto:info@rotaractgaasbeek.be">info@rotaractgaasbeek.be</a><span>Rotaract Club Gaasbeek Pajottenland VZW</span><span>Ondernemingsnummer BE1029.342.026</span></div></div>
       </div>
     </footer>
     <script defer src="assets/js/club-calendar.js"></script>
     <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/event-dates.js"></script>
   </body>
 </html>

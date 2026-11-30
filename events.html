@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="nl-BE">
+<html lang="nl-BE" class="holiday-season" data-holiday-until="2027-01-01T00:00:00+01:00">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,6 +33,10 @@
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/holiday-decor.css">
+    <link rel="stylesheet" href="assets/css/holiday-brand.css">
+    <script defer src="assets/js/holiday-decor.js"></script>
+    <link rel="stylesheet" href="assets/css/kerstcorrida.css">
     <script src="assets/js/google-tag-bootstrap.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18456720108"></script>
     <script defer src="assets/js/google-consent.js"></script>
@@ -119,6 +123,9 @@
       },
       "breadcrumb": {
         "@id": "https://www.rotaractgaasbeek.be/events.html#breadcrumb"
+      },
+      "mentions": {
+        "@id": "https://www.rotaractgaasbeek.be/events.html#kerstcorrida"
       }
     },
     {
@@ -138,17 +145,43 @@
           "item": "https://www.rotaractgaasbeek.be/events.html"
         }
       ]
+    },
+    {
+      "@type": "Event",
+      "@id": "https://www.rotaractgaasbeek.be/events.html#kerstcorrida",
+      "url": "https://www.rotaractgaasbeek.be/events.html#kerstcorrida",
+      "name": "Rotaract-stand op de Kerstcorrida in Lennik",
+      "startDate": "2026-12-18T18:00:00+01:00",
+      "description": "Brusselse wafels, chocolademelk, jenever en nageltje klop aan de Rotaract-stand, ten voordele van Sint-Franciscus.",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "image": "https://www.rotaractgaasbeek.be/assets/images/photos/kerstcorrida-2026/affiche.jpg",
+      "location": {
+        "@type": "Place",
+        "name": "Andreas Masiusplein",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Andreas Masiusplein",
+          "postalCode": "1750",
+          "addressLocality": "Lennik",
+          "addressRegion": "Vlaams-Brabant",
+          "addressCountry": "BE"
+        }
+      },
+      "organizer": {
+        "@id": "https://www.rotaractgaasbeek.be/#organization"
+      },
+      "eventStatus": "https://schema.org/EventScheduled"
     }
   ]
 }
     </script>
   </head>
-  <body>
+  <body class="holiday-page">
     <a class="skip-link" href="#main">Naar inhoud</a>
     <header class="site-header">
       <nav class="nav" aria-label="Hoofdnavigatie">
         <a class="brand" href="/" aria-label="Rotaract Gaasbeek Pajottenland home">
-          <img class="brand__logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="(max-width: 755px) 136px, (max-width: 1055px) 18vw, 190px" width="760" height="242" decoding="async">
+          <span class="holiday-wordmark"><img class="brand__logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="(max-width: 755px) 136px, (max-width: 1055px) 18vw, 190px" width="760" height="242" decoding="async"></span>
           <span class="brand__local">Gaasbeek Pajottenland</span>
         </a>
         <button class="nav__toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-menu" data-nav-toggle><span class="nav__toggle-lines" aria-hidden="true"></span></button>
@@ -185,20 +218,27 @@
               <h2 class="section-title">Binnenkort op de planning.</h2>
             </div>
             <div class="event-list" data-upcoming-events>
-<!-- rotary-royal:card -->              <a class="event-card event-card--link" href="taxi-service.html" aria-label="Lees meer over Taxi Service voor Rotary Royal" data-royal-card>
-                <div class="event-card__image">
-                  <img src="assets/images/responsive/photos/taxi-service-960.webp" alt="Taxi service met Rotaract-vrijwilligers" srcset="assets/images/responsive/photos/taxi-service-480.webp 480w, assets/images/responsive/photos/taxi-service-960.webp 960w" sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 560px" width="960" height="720" decoding="async" loading="lazy">
-                </div>
+              <!-- kerstcorrida:card -->
+              <article class="event-card holiday-event" id="kerstcorrida" data-kerstcorrida-card>
                 <div class="event-card__content">
                   <div class="event-card__meta">
-                    <span class="tag">Opkomend event</span>
-                    <span class="tag tag--gold">20 november 2026</span>
+                    <span class="tag" data-event-status>Opkomend event</span>
+                    <time class="tag tag--gold" datetime="2026-12-18T18:00:00+01:00">Vrijdag 18 december 2026 · vanaf 18 uur</time>
                   </div>
-                  <h3>Taxi Service voor Rotary Royal</h3>
-                  <p>Vervoer van en naar Rotary Royal in Krekelhof Gooik. Vanaf €10 per adres per rit. <strong>Online reservaties gesloten.</strong></p>
-                  <span class="event-card__action">Praktische info</span>
+                  <h3>Onze kerststand op de Kerstcorrida in Lennik</h3>
+                  <p><strong>Andreas Masiusplein, 1750 Lennik</strong></p>
+                  <p data-event-upcoming>Warm je op aan onze stand met zelfgemaakte Brusselse wafels, warme chocolademelk of een jenever. Zin in een uitdaging? Speel een potje nageltje klop.</p>
+                  <p data-event-archived hidden>Onze club stond op het kerstmarktje met zelfgemaakte Brusselse wafels, warme chocolademelk, jenever en nageltje klop.</p>
+                  <p><strong>Ten voordele van Sint-Franciscus.</strong></p>
+                  <a class="event-card__action" href="https://www.lennik.be/activiteiten/detail/544/kerstcorrida" data-event-upcoming>Programma van de gemeente Lennik</a>
                 </div>
-              </a><!-- /rotary-royal:card -->
+                <div class="holiday-event__art">
+                  <a class="holiday-poster" href="assets/images/photos/kerstcorrida-2026/affiche.jpg" aria-label="Bekijk de volledige Kerstcorrida-affiche">
+                    <img src="assets/images/photos/kerstcorrida-2026/affiche-420.webp" srcset="assets/images/photos/kerstcorrida-2026/affiche-420.webp 420w, assets/images/photos/kerstcorrida-2026/affiche-840.webp 840w" sizes="270px" width="420" height="594" loading="lazy" decoding="async" alt="Bordeauxrode Kerstcorrida-affiche met geïllustreerde kerstkraampjes">
+                  </a>
+                </div>
+              </article>
+              <!-- /kerstcorrida:card -->
               <p data-no-upcoming hidden>Nieuwe publieke evenementen worden hier aangekondigd zodra de details vastliggen. Bekijk intussen onze eerdere acties.</p>
             </div>
           </div>
@@ -209,6 +249,21 @@
               <h2 class="section-title">Eerdere acties.</h2>
             </div>
             <div class="event-list" data-past-events><!-- past-events -->
+              <a class="event-card event-card--link" href="taxi-service.html" aria-label="Lees de terugblik op de taxidienst voor Rotary Royal">
+                <div class="event-card__image">
+                  <img src="assets/images/photos/taxi-royal-2026/wagens-720.webp" alt="Wagens van de taxidienst tussen Rotaract-vlaggen bij Krekelhof Gooik" width="720" height="540" decoding="async" loading="lazy">
+                </div>
+                <div class="event-card__content">
+                  <div class="event-card__meta">
+                    <span class="tag tag--muted">Afgelopen event</span>
+                    <time class="tag tag--gold" datetime="2026-11-20">20 november 2026</time>
+                  </div>
+                  <h3>Taxi Service voor Rotary Royal</h3>
+                  <p>Onze vrijwilligers verzorgden het vervoer van en naar Rotary Royal in Krekelhof Gooik. Bedankt aan iedereen die meehielp!</p>
+                  <span class="event-card__action">Lees de terugblik</span>
+                </div>
+              </a>
+
               <a class="event-card event-card--link" href="rally.html" aria-label="Bekijk de terugblik op RAC GP">
                 <div class="event-card__image">
                   <img class="rally-photo" src="assets/images/photos/rally-2026/reportage/oldtimers-op-een-rij-klein.webp" alt="Een rij oldtimers tijdens een tussenstop van RAC GP" width="720" height="480" decoding="async" loading="lazy">
@@ -279,7 +334,7 @@
                 </div>
                 <div class="event-card__content">
                   <div class="event-card__meta"><span class="tag tag--muted">Afgelopen event</span><span class="tag tag--gold">2025</span></div>
-                  <h3>Kerstcorrida</h3>
+                  <h3>Kerstcorrida 2025</h3>
                   <p>Een warme stand met sfeer, ontmoeting en clubleden die samen de handen uit de mouwen steken.</p>
                 </div>
               </article>
@@ -291,12 +346,13 @@
 
     <footer class="site-footer">
       <div class="footer-grid">
-        <div><img class="footer-logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="220px" width="760" height="242" decoding="async" loading="lazy"><h2>Rotaract Gaasbeek Pajottenland</h2><p>Jonge mensen, lokale impact en vriendschap in het Pajottenland.</p></div>
+        <div><span class="holiday-wordmark"><img class="footer-logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="220px" width="760" height="242" decoding="async" loading="lazy"></span><h2>Rotaract Gaasbeek Pajottenland</h2><p>Jonge mensen, lokale impact en vriendschap in het Pajottenland.</p></div>
         <div><h3>Navigatie</h3><div class="footer-links"><a href="/">Home</a><a href="events.html">Events</a><a href="impact.html">Onze impact</a><a href="over-ons.html">Over ons</a><a href="kalender.html">Kalender</a><a href="transparantie.html">Transparantie</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div></div>
         <div><h3>Contact</h3><div class="footer-links"><a href="mailto:info@rotaractgaasbeek.be">info@rotaractgaasbeek.be</a><span>Rotaract Club Gaasbeek Pajottenland VZW</span><span>Ondernemingsnummer BE1029.342.026</span></div></div>
       </div>
     </footer>
     <script defer src="assets/js/main.js"></script>
+    <script defer src="assets/js/club-calendar.js"></script>
     <script defer src="assets/js/event-dates.js"></script>
   </body>
 </html>

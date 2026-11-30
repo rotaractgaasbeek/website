@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 290" fill="none">
+  <!-- A long, flat-sided ruby and a shorter-cut champagne jewel share the same light source. -->
+  <path stroke="#dbb977" stroke-width="2" d="M48 0v86M123 0v177"/>
+  <path fill="#b28b54" d="m43 91 2-9h7l3 9 7 5-4 9H37l-4-9Z"/>
+  <path fill="#f0d7a1" d="m43 91 2-9h4v11l-12 8-4-5Z"/>
+  <path fill="#a82a54" d="m36 102 23-1 25 26-3 35-33 42-33-41-4-32Z"/>
+  <path fill="#dc5881" d="m36 102 12 12-19 23-18-6Z"/>
+  <path fill="#c83b69" d="m48 114 11-13 25 26-18 9Z"/>
+  <path fill="#a42b55" d="m48 114 18 22-18 68-19-67Z"/>
+  <path fill="#7e2347" d="m66 136 18-9-3 35-33 42Z"/>
+  <path fill="#e36b8a" d="m11 131 18 6 19 67-33-41Z"/>
+  <path fill="#fbccb8" d="m32 116 6-6-3 8-5 5Z"/>
+  <path fill="#af874d" d="m116 181 3-9h8l2 9 7 4-2 7h-22l-2-7Z"/>
+  <path fill="#efd5a2" d="m116 181 3-9h4v10l-11 8-2-5Z"/>
+  <path fill="#dbb977" d="m110 191 24 1 26 21 3 28-14 24-26 13-27-13-15-23 3-30Z"/>
+  <path fill="#f3ddb0" d="m110 191 13 14-22 15-17-8Z"/>
+  <path fill="#e8c788" d="m123 205 11-13 26 21-15 7Z"/>
+  <path fill="#d1ac6c" d="m123 205 22 15-6 27-30 2-8-29Z"/>
+  <path fill="#b68e59" d="m145 220 15-7 3 28-14 24-10-18Z"/>
+  <path fill="#edce96" d="m84 212 17 8 8 29-13 16-15-23Z"/>
+  <path fill="#c29962" d="m109 249 30-2 10 18-26 13-27-13Z"/>
+</svg>

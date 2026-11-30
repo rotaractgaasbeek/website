@@ -1,27 +1,36 @@
-// The HTML is also refreshed during builds. This keeps an already published
-// static version current for visitors when an event passes between deployments.
+// Keep the Christmas event current between two static deployments.
 (() => {
-  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Brussels', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
-  const part = type => parts.find(item => item.type === type).value;
-  const today = `${part('year')}-${part('month')}-${part('day')}`;
-  if (today > '2026-11-20') {
+  const calendar = window.RotaractCalendar;
+  if (!calendar) return;
+
+  const now = new Date();
+  const status = calendar.status(calendar.kerstcorrida.date, now);
+  const archived = status === 'Afgelopen event';
+  for (const element of document.querySelectorAll('[data-event-upcoming]')) element.hidden = archived;
+  for (const element of document.querySelectorAll('[data-event-archived]')) element.hidden = !archived;
+
+  const card = document.querySelector('[data-kerstcorrida-card]');
+  if (card) {
+    const badge = card.querySelector('[data-event-status]');
+    badge.textContent = status;
+    badge.classList.toggle('tag--muted', archived);
+
     const upcoming = document.querySelector('[data-upcoming-events]');
     const past = document.querySelector('[data-past-events]');
-    const card = document.querySelector('[data-royal-card]');
-    if (upcoming && past && card && upcoming.contains(card)) {
-      const label = card.querySelector('.tag');
-      label.textContent = 'Afgelopen event';
-      label.classList.add('tag--muted');
-      const description = card.querySelector('p');
-      description.innerHTML = description.innerHTML.replace('Vervoer van en naar Rotary Royal in Krekelhof Gooik.', 'Op 20 november 2026 hielpen we met vervoer van en naar Rotary Royal in Krekelhof Gooik.');
-      past.prepend(card);
-    }
+    if (archived && upcoming?.contains(card)) past?.prepend(card);
+
     const empty = document.querySelector('[data-no-upcoming]');
-    if (empty) empty.hidden = false;
+    if (empty && upcoming) empty.hidden = Boolean(upcoming.querySelector('.event-card'));
   }
-  if (today > '2026-11-21' && document.querySelector('.page-hero--taxi')) {
-    document.querySelector('.page-hero--taxi .eyebrow').textContent = 'Afgelopen · 20 november 2026';
-    const introduction = document.querySelector('.taxi-signup .form-intro');
-    if (introduction) introduction.textContent = 'De online reservaties voor Rotary Royal zijn gesloten. De Taxi Service van 20 november 2026 is afgelopen.';
+
+  const mainLink = document.querySelector('[data-holiday-main-link]');
+  if (mainLink && archived) {
+    mainLink.href = 'events.html';
+    mainLink.textContent = 'Bekijk onze events';
+  }
+
+  if (calendar.brusselsDate(now) > '2026-12-31') {
+    const feature = document.querySelector('[data-holiday-feature]');
+    if (feature) feature.hidden = true;
   }
 })();

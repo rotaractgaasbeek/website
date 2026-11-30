@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 35" fill="none">
+  <defs>
+    <g id="cut"><path fill="#9e794e" d="M-1 0h2v4h-2Z"/><path fill="#dbb977" d="m0 3 4 4-4 6-4-6Z"/><path fill="#fae6b9" d="m0 3 4 4H0l-4 0Z"/><path fill="#c19c60" d="m0 7 4 0-4 6Z"/></g>
+  </defs>
+  <path d="m0 2 25 8 30 5 31-2 31-8 29-4 34 1 23 8 31 6 35-1 32-8 32-6 27 1" stroke="#a28d67" stroke-width="1.25" stroke-linejoin="bevel"/>
+  <use href="#cut" transform="translate(25 10) rotate(-12)"/><use href="#cut" transform="translate(55 15)"/>
+  <use href="#cut" transform="translate(86 13) rotate(10)"/><use href="#cut" transform="translate(117 5) rotate(12)"/>
+  <use href="#cut" transform="translate(146 1)"/><use href="#cut" transform="translate(180 2) rotate(-9)"/>
+  <use href="#cut" transform="translate(203 10) rotate(-12)"/><use href="#cut" transform="translate(234 16)"/>
+  <use href="#cut" transform="translate(269 15) rotate(8)"/><use href="#cut" transform="translate(301 7) rotate(12)"/>
+  <use href="#cut" transform="translate(333 1)"/>
+</svg>
