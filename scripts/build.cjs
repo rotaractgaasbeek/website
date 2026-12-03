@@ -67,15 +67,18 @@ function graphFor(html, filename, now = new Date()) {
     graph.push(event);
     page.mainEntity = { '@id': event['@id'] };
   }
+  const standUrl = `${origin}/${calendar.kerstcorrida.href}`;
+  if (['index.html', 'kalender.html'].includes(filename) && now.getTime() < Date.parse(holidayEnd) && html.includes(`href="${calendar.kerstcorrida.href}"`)) {
+    page.mentions = { '@id': standUrl };
+  }
   if (filename === 'events.html' && html.includes('id="kerstcorrida"')) {
-    const standUrl = `${origin}/${calendar.kerstcorrida.href}`;
     const stand = {
       '@type': 'Event',
       '@id': standUrl,
       url: standUrl,
-      name: 'Rotaract-stand op de Kerstcorrida in Lennik',
+      name: 'Rotaract-stand op de kerstmarkt van de Kerstcorrida in Lennik 2026',
       startDate: calendar.kerstcorrida.startDate,
-      description: 'Brusselse wafels, chocolademelk, jenever en nageltje klop aan de Rotaract-stand, ten voordele van Sint-Franciscus.',
+      description: 'De kerststand van Rotaract Gaasbeek-Pajottenland op het Andreas Masiusplein in Sint-Kwintens-Lennik. Met zelfgemaakte Brusselse wafels, chocolademelk, jenever en nageltje klop steunt de club Sint-Franciscus.',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       image: `${origin}/assets/images/photos/kerstcorrida-2026/affiche.jpg`,
       location: {
@@ -84,6 +87,7 @@ function graphFor(html, filename, now = new Date()) {
         address: { '@type': 'PostalAddress', streetAddress: 'Andreas Masiusplein', postalCode: '1750', addressLocality: 'Lennik', addressRegion: 'Vlaams-Brabant', addressCountry: 'BE' },
       },
       organizer: { '@id': organizationId },
+      superEvent: { '@id': 'https://www.lennik.be/activiteiten/detail/544/kerstcorrida' },
     };
     if (calendar.brusselsDate(now) <= calendar.kerstcorrida.date) stand.eventStatus = 'https://schema.org/EventScheduled';
     graph.push(stand);
@@ -161,7 +165,14 @@ function enhance(html, filename, now = new Date()) {
     const rendered = calendar.renderMonth(year, month - 1, now);
     for (const key of ['title', 'board', 'agenda']) html = html.replace(new RegExp(`(<!-- calendar:${key} -->)[\\s\\S]*?(<!-- /calendar:${key} -->)`), (_, start, end) => `${start}${rendered[key]}${end}`);
   }
-  if (filename === 'events.html') html = renderKerstcorridaCard(html, now);
+  if (filename === 'events.html') {
+    html = renderKerstcorridaCard(html, now);
+    if (now.getTime() >= Date.parse(holidayEnd)) {
+      html = html.replace(/(<meta (?:name|property)="[^"]+" content=")[^"]*" data-after-season="([^"]+)">/g, '$1$2">');
+      const pageTitle = html.match(/<meta property="og:title" content="([^"]+)"/)[1];
+      html = html.replace(/<title>.*?<\/title>/, () => `<title>${pageTitle}</title>`);
+    }
+  }
   if (['index.html', 'events.html', 'kalender.html'].includes(filename)) {
     const status = calendar.status(calendar.kerstcorrida.date, now);
     if (filename !== 'events.html') html = setEventCopyForStatus(html, status);

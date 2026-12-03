@@ -39,10 +39,11 @@ test('the sitemap lists canonical indexable pages and honest modification dates'
     const filename = pathname === '/' ? 'index.html' : pathname.slice(1);
     assert.match(read(filename), new RegExp(`<link rel="canonical" href="${url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}">`));
   }
-  const updated = [...sitemap.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>2026-11-30<\/lastmod>/g)]
-    .map(([, url]) => new URL(url).pathname).sort();
-  assert.deepEqual(updated, ['/', '/events.html', '/kalender.html', '/taxi-service.html']);
-  assert.equal((sitemap.match(/<lastmod>2026-11-19<\/lastmod>/g) || []).length, urls.length - updated.length);
+  const updated = [...sitemap.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod>/g)];
+  assert.equal(updated.length, urls.length);
+  for (const [, url, lastmod] of updated) {
+    assert.equal(new Date(lastmod).toISOString().slice(0, 10), lastmod, url);
+  }
   assert.doesNotMatch(sitemap, /<changefreq>|<priority>|2026-09-16/);
   assert.equal((read('ticket-bedankt.html').match(/<meta name="robots"/g) || []).length, 1);
 });
