@@ -8,6 +8,9 @@ const { build, enhance, publicFiles } = require('../scripts/build.cjs');
 const root = path.resolve(__dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const origin = 'https://www.rotaractgaasbeek.be';
+const standPage = 'kerstcorrida.html';
+const standUrl = origin + '/' + standPage;
+const standId = standUrl + '#rotaract-stand';
 const indexable = publicFiles.filter(file => !file.endsWith('-bedankt.html'));
 const graph = html => JSON.parse(html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1])['@graph'];
 const meta = (html, field) => html.match(new RegExp(`<meta (?:name|property)="${field}" content="([^"]+)"`))?.[1];
@@ -146,15 +149,25 @@ test('production output contains public files and excludes source and private se
     const html = fs.readFileSync(path.join(temporary, 'kalender.html'), 'utf8');
     assert.match(html, /December 2026/);
     assert.match(html, /<time datetime="2026-12-18T18:00:00\+01:00">/);
-    assert.match(html, /href="events\.html#kerstcorrida"/);
+    assert.match(html, /href="kerstcorrida\.html"/);
   } finally { fs.rmSync(temporary, { recursive: true, force: true }); }
 });
 
-test('the Kerstcorrida stand has a crawlable date, venue and canonical anchor', () => {
-  const html = enhance(read('events.html'), 'events.html', new Date('2026-11-30T12:00:00Z'));
-  const stand = graph(html).find(item => item['@type'] === 'Event');
-  assert.match(stand.name, /Rotaract-stand.*kerstmarkt.*Kerstcorrida.*Lennik.*2026/);
-  assert.equal(stand.url, `${origin}/events.html#kerstcorrida`);
+test('the stand is the main event on its canonical page, distinct from the municipal event', () => {
+  const html = enhance(read(standPage), standPage, new Date('2026-12-03T12:00:00Z'));
+  const items = graph(html);
+  const page = items.find(item => item['@id'] === standUrl + '#webpage');
+  const events = items.filter(item => item['@type'] === 'Event');
+  assert.equal(events.length, 1);
+  const [stand] = events;
+  assert.match(stand.name, /Rotaract-stand/i);
+  assert.match(stand.name, /Kerstcorrida.*Lennik/i);
+  assert.equal(stand['@id'], standId);
+  assert.equal(stand.url, standUrl);
+  assert.equal(page.mainEntity['@id'], standId);
+  assert.equal(stand.mainEntityOfPage['@id'], page['@id']);
+  const crumbs = items.find(item => item['@type'] === 'BreadcrumbList').itemListElement;
+  assert.deepEqual(crumbs.map(item => item.item), [origin + '/', origin + '/events.html', standUrl]);
   assert.equal(stand.startDate, '2026-12-18T18:00:00+01:00');
   assert.equal(stand.location.name, 'Andreas Masiusplein');
   assert.equal(stand.organizer['@id'], `${origin}/#organization`);
@@ -163,12 +176,35 @@ test('the Kerstcorrida stand has a crawlable date, venue and canonical anchor', 
   assert.ok(fs.existsSync(path.join(root, new URL(stand.image).pathname)));
   assert.match(stand.description, /Sint-Franciscus/);
   assert.equal(stand.eventStatus, 'https://schema.org/EventScheduled');
+});
+
+test('visitors and crawlers can reach both editions from the club pages', () => {
+  const december = new Date('2026-12-03T12:00:00Z');
+  for (const filename of ['index.html', 'events.html', 'kalender.html']) {
+    const html = enhance(read(filename), filename, december);
+    assert.match(html, /<a\b[^>]*\bhref="kerstcorrida\.html"/, filename);
+    assert.doesNotMatch(html, /href="events\.html#kerstcorrida"/, filename);
+    if (filename !== 'kalender.html') assert.match(html, /<a\b[^>]*\bhref="kerstcorrida\.html#terugblik-2025"/, filename);
+  }
+  const detail = enhance(read(standPage), standPage, december).split('<body')[1];
+  assert.match(detail, /id="rotaract-stand"/);
+  assert.match(detail, /<time\b[^>]*datetime="2026-12-18[^"]*"/);
+  assert.match(detail, /Andreas Masiusplein/);
+  const recap = detail.match(/<section\b[^>]*id="terugblik-2025"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(recap);
+  assert.match(recap, /<h2\b[^>]*>[^<]*2025[^<]*<\/h2>/i);
+  assert.match(recap, /<time\b[^>]*datetime="2025-12-19"/);
+  assert.match(recap, /<img\b[^>]*\bsrc="[^"]*winterbar-group[^"]*"/);
+  assert.match(recap, /<figcaption>[^<]*2025/);
+});
+
+test('club pages refer to the stand without duplicating its event graph', () => {
   for (const filename of ['index.html', 'kalender.html']) {
     const source = read(filename);
     for (const day of ['2026-12-03', '2026-12-20']) {
       const items = graph(enhance(source, filename, new Date(day + 'T12:00:00Z')));
-      assert.equal(items.find(item => item['@id'].endsWith('#webpage')).mentions['@id'], stand['@id']);
-      assert.ok(!items.some(item => item['@type'] === 'Event'), 'Only the Events page describes the stand in full');
+      assert.equal(items.find(item => item['@id'].endsWith('#webpage')).mentions['@id'], standId);
+      assert.ok(!items.some(item => item['@type'] === 'Event'), filename);
     }
     const winter = graph(enhance(source, filename, new Date('2027-01-01T12:00:00Z')));
     assert.equal(winter.find(item => item['@id'].endsWith('#webpage')).mentions, undefined);
@@ -189,25 +225,41 @@ test('builds archive the Kerstcorrida at Belgian midnight without duplicating it
   assert.match(past(after), /id="kerstcorrida"/);
   assert.match(past(after), /data-event-status>Afgelopen event<\/span>/);
   assert.equal((after.match(/id="kerstcorrida"/g) || []).length, 1);
-  assert.equal(graph(after).find(item => item['@type'] === 'Event').eventStatus, undefined);
+  assert.ok(!graph(after).some(item => item['@type'] === 'Event'));
   assert.equal(enhance(after, 'events.html', cutoff), after);
   const anotherCard = source.replace('<p data-no-upcoming hidden>', '<article class="event-card">Een nieuw evenement</article><p data-no-upcoming hidden>');
   assert.match(upcoming(enhance(anotherCard, 'events.html', cutoff)), /data-no-upcoming hidden>/);
 });
 
-test('seasonal search and share metadata revert to the overview while preserving the event archive', () => {
-  const source = read('events.html');
-  const december = enhance(source, 'events.html', new Date('2026-12-03T12:00:00Z'));
-  const january = enhance(december, 'events.html', new Date('2026-12-31T23:00:00Z'));
-  assert.match(meta(december, 'og:title'), /Kerstcorrida en kerstmarkt in Lennik 2026/);
-  assert.match(meta(december, 'description'), /18 december 2026/);
-  assert.doesNotMatch(january, /data-after-season/);
-  assert.match(meta(january, 'og:title'), /Evenementen in het Pajottenland/);
-  const page = graph(january).find(item => item['@type'] === 'CollectionPage');
-  assert.equal(page.name, meta(january, 'twitter:title'));
-  assert.equal(page.description, meta(january, 'description'));
-  assert.equal(page.primaryImageOfPage.url, meta(january, 'og:image'));
-  assert.match(january, /id="kerstcorrida"/);
+test('the event overview and the dedicated archive retain separate metadata through the new year', () => {
+  for (const [instant, archived] of [
+    ['2026-12-03T12:00:00Z', false],
+    ['2026-12-18T22:59:59Z', false],
+    ['2026-12-18T23:00:00Z', true],
+    ['2026-12-31T23:00:00Z', true],
+  ]) {
+    const now = new Date(instant);
+    const overview = enhance(read('events.html'), 'events.html', now);
+    const page = graph(overview).find(item => item['@type'] === 'CollectionPage');
+    assert.match(meta(overview, 'og:title'), /Evenementen.*Pajottenland/i);
+    assert.equal(page.name, meta(overview, 'twitter:title'));
+    assert.equal(page.description, meta(overview, 'description'));
+    assert.equal(page.primaryImageOfPage.url, meta(overview, 'og:image'));
+    assert.equal(page.mentions['@id'], standId);
+    assert.match(overview, /id="kerstcorrida"/);
+    const detail = enhance(read(standPage), standPage, now);
+    assert.match(meta(detail, 'og:title'), /Kerstcorrida/i);
+    assert.match(meta(detail, 'description'), /kerstmarkt/i);
+    assert.match(detail, /id="terugblik-2025"/);
+    const stand = graph(detail).find(item => item['@id'] === standId);
+    assert.equal(stand.eventStatus, archived ? undefined : 'https://schema.org/EventScheduled');
+    assert.equal(stand.offers, undefined);
+    const recapLead = detail.match(/(<p\b[^>]*\bdata-event-archived\b[^>]*>)[^<]*afgelopen/i);
+    assert.ok(recapLead, 'explicit recap for the 2026 edition');
+    assert.equal(recapLead[1].includes('hidden'), !archived);
+    const statefulTags = [...detail.matchAll(/<[^<>]+\bdata-event-(upcoming|archived)\b[^>]*>/g)];
+    for (const [tag, state] of statefulTags) assert.equal(tag.includes('hidden'), archived === (state === 'upcoming'), tag);
+  }
 });
 
 test('Rotary Royal already appears as a recap regardless of the Kerstcorrida cutoff', () => {
@@ -246,15 +298,18 @@ test('seasonal decoration covers every page and expires at midnight in Belgium',
   assert.deepEqual(removed, ['holiday-season']);
 });
 
-test('the published Kerstcorrida card rolls over in the browser between deployments', () => {
-  const before = graph(enhance(read('events.html'), 'events.html', new Date('2026-12-03T12:00:00Z')));
+test('the published home, overview and detail roll over in the browser between deployments', () => {
   const otherEvent = { '@type': 'Event', '@id': origin + '/events.html#other', eventStatus: 'https://schema.org/EventScheduled' };
-  const standId = origin + '/events.html#kerstcorrida';
-  function visit(now, hasNextEvent = false) {
-    const schema = { textContent: JSON.stringify({ '@context': 'https://schema.org', '@graph': [...before, otherEvent] }) };
+  function visit(filename, now, hasNextEvent = false) {
+    const published = enhance(read(filename), filename, new Date('2026-12-03T12:00:00Z'));
+    assert.match(published, /<script\b[^>]*src="assets\/js\/club-calendar\.js"/);
+    assert.match(published, /<script\b[^>]*src="assets\/js\/event-dates\.js"/);
+    const original = [...graph(published), otherEvent];
+    const schema = { textContent: JSON.stringify({ '@context': 'https://schema.org', '@graph': original }) };
     const label = { textContent: 'Opkomend event', classList: { add() {}, toggle() {} } };
     const beforeCopy = { hidden: false }, afterCopy = { hidden: true };
     const empty = { hidden: true };
+    const feature = { hidden: false };
     const eventElements = { '[data-event-status]': label, '[data-event-upcoming]': beforeCopy, '[data-event-archived]': afterCopy };
     const card = {
       id: 'kerstcorrida',
@@ -264,12 +319,18 @@ test('the published Kerstcorrida card rolls over in the browser between deployme
     const nextCard = {};
     const cards = hasNextEvent ? [card, nextCard] : [card];
     const archived = [];
-    const elements = {
-      'link[rel="canonical"]': { href: origin + '/events.html' },
-      'script[type="application/ld+json"]': schema,
+    const overviewElements = {
       '[data-upcoming-events]': { contains: value => cards.includes(value), querySelector: () => cards[0] || null, querySelectorAll: () => cards },
       '[data-past-events]': { prepend: value => { archived.push(value); cards.splice(cards.indexOf(value), 1); } },
-      '[data-kerstcorrida-card]': card, '[data-no-upcoming]': empty, ...eventElements,
+      '[data-kerstcorrida-card]': card, '[data-no-upcoming]': empty,
+    };
+    const elements = {
+      'link[rel="canonical"]': { href: meta(published, 'og:url') },
+      'script[type="application/ld+json"]': schema,
+      '[data-event-upcoming]': beforeCopy, '[data-event-archived]': afterCopy,
+      ...(published.includes('data-event-status') ? { '[data-event-status]': label } : {}),
+      ...(filename === 'index.html' ? { '[data-holiday-feature]': feature } : {}),
+      ...(filename === 'events.html' ? overviewElements : {}),
     };
     const document = { querySelector: selector => elements[selector] || null, querySelectorAll: selector => selector.split(',').map(item => elements[item.trim()]).filter(Boolean) };
     class Clock extends Date { constructor(...args) { super(...(args.length ? args : [now])); } }
@@ -278,25 +339,40 @@ test('the published Kerstcorrida card rolls over in the browser between deployme
     const context = vm.createContext(browser);
     vm.runInContext(read('assets/js/club-calendar.js'), context);
     vm.runInContext(read('assets/js/event-dates.js'), context);
-    return { label, beforeCopy, afterCopy, empty, archived, entities: JSON.parse(schema.textContent)['@graph'] };
+    return { original, label, beforeCopy, afterCopy, empty, feature, archived, entities: JSON.parse(schema.textContent)['@graph'] };
   }
-  assert.equal(visit('2026-11-30T12:00:00Z').archived.length, 0);
-  const during = visit('2026-12-18T22:59:59Z');
-  assert.equal(during.label.textContent, 'Vandaag');
-  assert.deepEqual(during.entities, [...before, otherEvent]);
-  const after = visit('2026-12-18T23:30:00Z');
-  assert.equal(after.archived.length, 1);
-  assert.equal(after.label.textContent, 'Afgelopen event');
-  assert.equal(after.beforeCopy.hidden, true);
-  assert.equal(after.afterCopy.hidden, false);
-  assert.equal(after.empty.hidden, false);
-  const expected = [...before, otherEvent].map(item => {
-    const preserved = { ...item };
-    if (item['@id'] === standId) delete preserved.eventStatus;
-    return preserved;
-  });
-  assert.deepEqual(after.entities, expected);
-  assert.equal(visit('2026-12-18T23:30:00Z', true).empty.hidden, true);
+  for (const filename of ['index.html', 'events.html', standPage]) {
+    const earlier = visit(filename, '2026-11-30T12:00:00Z');
+    assert.equal(earlier.archived.length, 0);
+    assert.equal(earlier.afterCopy.hidden, true);
+    const during = visit(filename, '2026-12-18T22:59:59Z');
+    if (filename === 'events.html') assert.equal(during.label.textContent, 'Vandaag');
+    assert.deepEqual(during.entities, during.original);
+    const after = visit(filename, '2026-12-18T23:00:00Z');
+    assert.equal(after.beforeCopy.hidden, true);
+    assert.equal(after.afterCopy.hidden, false);
+    const expected = after.original.map(item => {
+      const preserved = { ...item };
+      if (item['@id'] === standId) delete preserved.eventStatus;
+      return preserved;
+    });
+    assert.deepEqual(after.entities, expected);
+    if (filename === 'events.html') {
+      assert.equal(after.label.textContent, 'Afgelopen event');
+      assert.equal(after.archived.length, 1);
+      assert.equal(after.empty.hidden, false);
+    }
+  }
+  assert.equal(visit('events.html', '2026-12-18T23:00:00Z', true).empty.hidden, true);
+  const homepage = read('index.html');
+  for (const [instant, expired] of [['2026-12-31T22:59:59Z', false], ['2026-12-31T23:00:00Z', true]]) {
+    assert.equal(visit('index.html', instant).feature.hidden, expired);
+    const html = enhance(homepage, 'index.html', new Date(instant));
+    const feature = html.match(/<section\b[^>]*\bdata-holiday-feature\b[^>]*>/)[0];
+    assert.equal(feature.includes('hidden'), expired);
+    assert.match(html, /href="events\.html"[^>]*data-event-archived>Bekijk onze events<\/a>/);
+    assert.match(html, /href="kerstcorrida\.html#terugblik-2025"/);
+  }
 });
 
 test('deployment configuration preserves public URLs and protects technical responses', () => {

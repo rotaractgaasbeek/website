@@ -15,7 +15,7 @@
     pastDescription: "Onze stand op de kerstmarkt in Sint-Kwintens-Lennik was ten voordele van Sint-Franciscus. Vrijwilligers bakten er Brusselse wafels tijdens de Kerstcorrida.",
     time: "Vanaf 18 uur",
     location: "Andreas Masiusplein, 1750 Lennik",
-    href: "events.html#kerstcorrida",
+    href: "kerstcorrida.html",
   };
   // Only published dates and locations. Undated plans are never generated as events.
   const events = [

@@ -33,7 +33,8 @@ test('club, membership and about pages have distinct search intent and valid str
 test('the sitemap lists canonical indexable pages and honest modification dates', () => {
   const sitemap = read('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-  assert.equal(urls.length, 11);
+  assert.equal(urls.length, 12);
+  assert.ok(urls.includes('https://www.rotaractgaasbeek.be/kerstcorrida.html'));
   for (const url of urls) {
     const pathname = new URL(url).pathname;
     const filename = pathname === '/' ? 'index.html' : pathname.slice(1);

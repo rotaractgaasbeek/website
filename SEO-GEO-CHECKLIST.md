@@ -15,6 +15,7 @@ Zie [SEO-GEO-AUDIT.md](SEO-GEO-AUDIT.md) voor de technische audit, implementatie
    - `https://www.rotaractgaasbeek.be/`
    - `https://www.rotaractgaasbeek.be/over-ons.html`
    - `https://www.rotaractgaasbeek.be/events.html`
+   - `https://www.rotaractgaasbeek.be/kerstcorrida.html`
    - `https://www.rotaractgaasbeek.be/rally.html`
    - `https://www.rotaractgaasbeek.be/openluchtcinema.html`
 

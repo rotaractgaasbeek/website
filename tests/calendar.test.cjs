@@ -44,7 +44,7 @@ test('the Kerstcorrida stand links to the event with its local time and venue', 
   assert.doesNotMatch(followingMonth.board + followingMonth.agenda, /kerstcorrida/i);
   assert.match(december.board, /href="#agenda-2026-12-18-0" aria-label="Kerstcorrida in Lennik en Maandelijkse bijeenkomst op 18 december 2026"/);
   assert.match(december.agenda, /datetime="2026-12-18T18:00:00\+01:00"/);
-  assert.match(december.agenda, /href="events\.html#kerstcorrida"/);
+  assert.match(december.agenda, /href="kerstcorrida\.html"/);
   assert.match(december.agenda, /Andreas Masiusplein, 1750 Lennik/);
   assert.match(december.agenda, /Sint-Franciscus/);
   const past = calendar.renderMonth(2026, 11, new Date('2026-12-18T23:30:00Z'));
