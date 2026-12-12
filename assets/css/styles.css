@@ -301,6 +301,19 @@ textarea {
   background: var(--paper);
 }
 
+#wat-is-rotaract,
+#werking {
+  scroll-margin-top: 76px;
+}
+
+.story-grid :is(p, li) a:not([class]),
+#werking .lead a,
+.club-info p a:not([class]),
+.club-facts dd a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .section--ink {
   color: var(--paper);
   background: var(--ink);

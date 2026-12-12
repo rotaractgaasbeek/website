@@ -48,7 +48,7 @@ test('every graph resolves its entities and defines the same organization', () =
     assert.equal(organization.legalName, 'Rotaract Club Gaasbeek Pajottenland VZW');
     assert.ok(organization.areaServed.includes('Vlaams-Brabant'));
     assert.equal(organization.email, 'info@rotaractgaasbeek.be');
-    assert.equal(organization.sameAs, undefined, 'do not invent social accounts');
+    assert.deepEqual(organization.sameAs, ['https://rac-gaasbeek-pajottenland.rotary2140.org/nl/'], 'only the verified Rotaract club profile');
     assert.equal(organization.vatID, undefined, 'company number does not prove VAT registration');
     const ids = new Set(items.map(item => item['@id']));
     assert.equal(ids.size, items.length);
@@ -171,8 +171,9 @@ test('the stand is the main event on its canonical page, distinct from the munic
   assert.equal(stand.startDate, '2026-12-18T18:00:00+01:00');
   assert.equal(stand.location.name, 'Andreas Masiusplein');
   assert.equal(stand.organizer['@id'], `${origin}/#organization`);
-  assert.equal(stand.superEvent['@id'], 'https://www.lennik.be/activiteiten/detail/544/kerstcorrida');
-  assert.ok(html.includes(`href="${stand.superEvent['@id']}"`));
+  assert.equal(stand.superEvent, undefined);
+  assert.equal(page.relatedLink, 'https://www.lennik.be/activiteiten/detail/544/kerstcorrida');
+  assert.ok(html.includes(`href="${page.relatedLink}"`));
   assert.ok(fs.existsSync(path.join(root, new URL(stand.image).pathname)));
   assert.match(stand.description, /Sint-Franciscus/);
   assert.equal(stand.eventStatus, 'https://schema.org/EventScheduled');
@@ -208,6 +209,19 @@ test('club pages refer to the stand without duplicating its event graph', () => 
     }
     const winter = graph(enhance(source, filename, new Date('2027-01-01T12:00:00Z')));
     assert.equal(winter.find(item => item['@id'].endsWith('#webpage')).mentions, undefined);
+  }
+});
+
+test('the club stays the main subject of the home and about pages throughout seasonal campaigns', () => {
+  for (const filename of ['index.html', 'over-ons.html']) {
+    const source = read(filename);
+    for (const day of ['2026-12-12', '2026-12-20', '2027-01-02']) {
+      const html = enhance(source, filename, new Date(day + 'T12:00:00Z'));
+      const page = graph(html).find(item => item['@id'].endsWith('#webpage'));
+      assert.equal(page.mainEntity['@id'], `${origin}/#organization`);
+      assert.match(page.name, /\bRotaract\b/);
+      assert.doesNotMatch(page.name + page.description, /kerstcorrida/i);
+    }
   }
 });
 

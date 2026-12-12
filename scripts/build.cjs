@@ -19,6 +19,7 @@ const organization = {
   name: 'Rotaract Gaasbeek Pajottenland', legalName: 'Rotaract Club Gaasbeek Pajottenland VZW',
   alternateName: ['Rotaract Gaasbeek-Pajottenland', 'Rotaract Gaasbeek', 'Rotaract Pajottenland'],
   url: `${origin}/`, email: 'info@rotaractgaasbeek.be', taxID: '1029.342.026',
+  sameAs: ['https://rac-gaasbeek-pajottenland.rotary2140.org/nl/'],
   description: 'Serviceclub voor jonge volwassenen in Gaasbeek en het Pajottenland, in Vlaams-Brabant. We combineren vrijwilligerswerk, vriendschap en persoonlijke groei met maatschappelijke projecten en evenementen.',
   logo: { '@type': 'ImageObject', url: `${origin}/assets/images/rotaract-icon-512.png`, width: 512, height: 512 },
   areaServed: ['Gaasbeek', 'Pajottenland', 'Vlaams-Brabant'],
@@ -34,6 +35,7 @@ function graphFor(html, filename, now = new Date()) {
   const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
   const type = filename === 'over-ons.html' ? 'AboutPage' : filename === 'contact.html' ? 'ContactPage' : ['events.html', 'kalender.html', 'impact.html'].includes(filename) ? 'CollectionPage' : 'WebPage';
   const page = { '@type': type, '@id': `${url}#webpage`, url, name, description, isPartOf: { '@id': websiteId }, about: { '@id': organizationId }, publisher: { '@id': organizationId }, inLanguage: 'nl-BE' };
+  if (filename === 'index.html' || filename === 'over-ons.html') page.mainEntity = { '@id': organizationId };
   const image = html.match(/<meta property="og:image" content="([^"]+)"/);
   if (image) page.primaryImageOfPage = { '@type': 'ImageObject', url: image[1] };
   const graph = [organization, website, page];
@@ -88,12 +90,13 @@ function graphFor(html, filename, now = new Date()) {
         address: { '@type': 'PostalAddress', streetAddress: 'Andreas Masiusplein', postalCode: '1750', addressLocality: 'Lennik', addressRegion: 'Vlaams-Brabant', addressCountry: 'BE' },
       },
       organizer: { '@id': organizationId },
-      superEvent: { '@id': 'https://www.lennik.be/activiteiten/detail/544/kerstcorrida' },
       mainEntityOfPage: { '@id': page['@id'] },
     };
     if (calendar.brusselsDate(now) <= calendar.kerstcorrida.date) stand.eventStatus = 'https://schema.org/EventScheduled';
     graph.push(stand);
     page.mainEntity = { '@id': standId };
+    // Google interprets an ID-only superEvent as a second, incomplete event.
+    page.relatedLink = 'https://www.lennik.be/activiteiten/detail/544/kerstcorrida';
   }
   if (filename === 'taxi-service.html') {
     const service = { '@type': 'Service', '@id': `${url}#service`, name: 'Taxi Service voor Rotary Royal', serviceType: 'Vervoer door vrijwilligers voor Rotary Royal op 20 november 2026', url, description: 'Terugblik op het vervoer dat vrijwilligers van Rotaract Gaasbeek Pajottenland verzorgden voor Rotary Royal in Krekelhof Gooik op 20 november 2026. De volledige winst van de taxidienst gaat naar Scholen Sint-Franciscus.', provider: { '@id': organizationId }, areaServed: { '@type': 'Place', name: 'Krekelhof Gooik', address: { '@type': 'PostalAddress', streetAddress: 'Drie Egyptenbaan 11', postalCode: '1755', addressLocality: 'Gooik', addressCountry: 'BE' } } };
