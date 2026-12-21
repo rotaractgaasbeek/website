@@ -2,6 +2,7 @@
 // API functions stay in /api; only public website files are copied to /public.
 const fs = require('node:fs');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const calendar = require('../assets/js/club-calendar');
 const root = path.resolve(__dirname, '..');
 const origin = 'https://www.rotaractgaasbeek.be';
@@ -13,6 +14,7 @@ const holidayStyles = '<link rel="stylesheet" href="assets/css/holiday-decor.css
 const holidayBrandStyles = '<link rel="stylesheet" href="assets/css/holiday-brand.css">';
 const holidayContentStyles = '<link rel="stylesheet" href="assets/css/holiday-content.css">';
 const holidayScript = '<script defer src="assets/js/holiday-decor.js"></script>';
+const localAsset = /\b(href|src)="(assets\/(?:css\/[\w.-]+\.css|js\/[\w.-]+\.js))(?:\?v=[a-f0-9]{12})?"/g;
 
 const organization = {
   '@type': 'NGO', '@id': organizationId,
@@ -165,7 +167,8 @@ function addHolidayDecor(html, now) {
 }
 
 function enhance(html, filename, now = new Date()) {
-  html = addHolidayDecor(html, now);
+  // Normalize URLs before matching seasonal tags if the input was already built.
+  html = addHolidayDecor(html.replace(localAsset, '$1="$2"'), now);
   if (filename === 'kalender.html') {
     const [year, month] = calendar.brusselsDate(now).split('-').map(Number);
     const rendered = calendar.renderMonth(year, month - 1, now);
@@ -189,7 +192,19 @@ function build({ write = false, outDir = path.join(root, 'public'), now = new Da
     fs.rmSync(outDir, { recursive: true, force: true });
     fs.mkdirSync(outDir, { recursive: true });
   }
-  for (const file of publicFiles) fs.writeFileSync(path.join(write ? root : outDir, file), enhance(fs.readFileSync(path.join(root, file), 'utf8'), file, now));
+  // A new stylesheet or script must bypass old browser caches on the first visit.
+  const versions = new Map();
+  function versionAsset(_, attribute, asset) {
+    if (!versions.has(asset)) {
+      const contents = fs.readFileSync(path.join(root, asset));
+      versions.set(asset, createHash('sha256').update(contents).digest('hex').slice(0, 12));
+    }
+    return attribute + '="' + asset + '?v=' + versions.get(asset) + '"';
+  }
+  for (const file of publicFiles) {
+    const html = enhance(fs.readFileSync(path.join(root, file), 'utf8'), file, now);
+    fs.writeFileSync(path.join(write ? root : outDir, file), write ? html : html.replace(localAsset, versionAsset));
+  }
   if (!write) {
     for (const file of ['robots.txt', 'sitemap.xml', 'favicon.svg', 'favicon.ico', 'site.webmanifest']) fs.copyFileSync(path.join(root, file), path.join(outDir, file));
     fs.cpSync(path.join(root, 'assets'), path.join(outDir, 'assets'), { recursive: true, filter: source => !path.basename(source).startsWith('.') });

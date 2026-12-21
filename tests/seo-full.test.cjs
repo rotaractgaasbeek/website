@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const { createHash } = require('node:crypto');
 const vm = require('node:vm');
 const { build, enhance, publicFiles } = require('../scripts/build.cjs');
 const root = path.resolve(__dirname, '..');
@@ -240,6 +241,22 @@ test('production output contains public files and excludes source and private se
     for (const file of ['api', 'apps-script', 'tests', 'scripts', 'README.md', '.env', '.git', 'vercel.json', 'package.json']) assert.ok(!fs.existsSync(path.join(temporary, file)), file);
     assert.ok(fs.existsSync(path.join(temporary, 'flyer/rotaract-rally-flyer-a4.pdf')));
     assert.ok(!fs.existsSync(path.join(temporary, 'flyer/build-flyer.cjs')));
+    for (const filename of publicFiles) {
+      const page = fs.readFileSync(path.join(temporary, filename), 'utf8');
+      const urls = [...page.matchAll(/(?:href|src)="(assets\/(?:css|js)\/[^"]+)"/g)].map(match => match[1]);
+      for (const asset of ['css/styles.css', 'css/club.css', 'js/main.js']) {
+        assert.ok(urls.some(url => url.startsWith('assets/' + asset + '?v=')), filename + ': ' + asset);
+      }
+      for (const url of urls) {
+        const [asset] = url.split('?');
+        const contents = fs.readFileSync(path.join(temporary, asset));
+        const version = createHash('sha256').update(contents).digest('hex').slice(0, 12);
+        assert.equal(url, asset + '?v=' + version, filename + ': ' + url);
+      }
+      // Reusing a production page as input must still remove expired decorations.
+      const after = new Date('2027-01-02T12:00:00Z');
+      assert.equal(enhance(page, filename, after), enhance(read(filename), filename, after), filename);
+    }
     const html = fs.readFileSync(path.join(temporary, 'kalender.html'), 'utf8');
     assert.match(html, /December 2026/);
     assert.match(html, /<time datetime="2026-12-18T18:00:00\+01:00">/);
