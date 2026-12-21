@@ -7,7 +7,8 @@ Statische meerpagina-website voor Rotaract Gaasbeek Pajottenland.
 De website telt 14 HTML-pagina's. De sitemap bevat de 12 publieke canonieke pagina's,
 waaronder de [Kerstcorrida in Lennik](kerstcorrida.html). De twee bevestigingspagina's hebben `noindex`.
 
-Node.js 22 of nieuwer, zonder externe npm-afhankelijkheden:
+Gebruik Node.js 24.x voor lokale ontwikkeling en voor de build op Vercel.
+Het project heeft geen externe npm-afhankelijkheden.
 
 ```sh
 npm test
