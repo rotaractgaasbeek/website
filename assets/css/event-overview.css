@@ -1,8 +1,4 @@
 /* Keep the middle of the photograph clear between the menu and the title. */
-.site-header + main > .page-hero--events:first-child::before {
-  height: clamp(10rem, 15vw, 14rem);
-  background: linear-gradient(#071c32c9, #071c3280 46%, transparent);
-}
 .page-hero.page-hero--events::after {
   background: linear-gradient(0deg, #06172be6, #07192f91 22%, transparent 58%);
 }

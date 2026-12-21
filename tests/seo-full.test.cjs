@@ -181,11 +181,13 @@ test('sitemap contains exactly the canonical pages; transaction pages stay noind
 
 test('the original navigation labels, targets and order are preserved on every page', () => {
   const expected = [['events.html','Events'], ['impact.html','Onze impact'], ['over-ons.html','Over ons'], ['kalender.html','Kalender'], ['transparantie.html','Transparantie'], ['contact.html','Contact']];
-  for (const filename of publicFiles.filter(file => file !== 'ticket-bedankt.html')) {
+  for (const filename of publicFiles) {
     const html = read(filename);
     const links = [...html.matchAll(/<a class="nav__link[^"]*" href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(match => [match[1], match[2]]);
     const confirmationNavigation = [['events.html','Events'], ['impact.html','Onze impact'], ['transparantie.html','Transparantie'], ['rally.html','Rally']];
     assert.deepEqual(links, filename === 'rally-bedankt.html' ? confirmationNavigation : expected, filename);
+    assert.match(html, /<header class="site-header[^"]*">/, filename);
+    assert.match(html, /<script defer src="assets\/js\/main\.js">/, filename);
     assert.match(html, /aria-controls="site-menu"/);
     assert.match(html, /class="nav__links" id="site-menu"/);
     assert.match(html, /<noscript><link rel="stylesheet" href="assets\/css\/no-js\.css">/);
@@ -271,13 +273,13 @@ test('the stand is the main event on its canonical page, distinct from the munic
   assert.equal(stand.eventStatus, 'https://schema.org/EventScheduled');
 });
 
-test('visitors and crawlers can reach both editions from the club pages', () => {
+test('visitors and crawlers can reach both editions from the events overview', () => {
   const december = new Date('2026-12-03T12:00:00Z');
-  for (const filename of ['index.html', 'events.html', 'kalender.html']) {
+  for (const filename of ['events.html', 'kalender.html']) {
     const html = enhance(read(filename), filename, december);
     assert.match(html, /<a\b[^>]*\bhref="kerstcorrida\.html"/, filename);
     assert.doesNotMatch(html, /href="events\.html#kerstcorrida"/, filename);
-    if (filename !== 'kalender.html') assert.match(html, /<a\b[^>]*\bhref="kerstcorrida\.html#terugblik-2025"/, filename);
+    if (filename === 'events.html') assert.match(html, /<a\b[^>]*\bhref="kerstcorrida\.html#terugblik-2025"/, filename);
   }
   const detail = enhance(read(standPage), standPage, december).split('<body')[1];
   assert.match(detail, /id="rotaract-stand"/);
@@ -291,17 +293,16 @@ test('visitors and crawlers can reach both editions from the club pages', () => 
   assert.match(recap, /<figcaption>[^<]*2025/);
 });
 
-test('club pages refer to the stand without duplicating its event graph', () => {
-  for (const filename of ['index.html', 'kalender.html']) {
-    const source = read(filename);
-    for (const day of ['2026-12-03', '2026-12-20']) {
-      const items = graph(enhance(source, filename, new Date(day + 'T12:00:00Z')));
-      assert.equal(items.find(item => item['@id'].endsWith('#webpage')).mentions['@id'], standId);
-      assert.ok(!items.some(item => item['@type'] === 'Event'), filename);
-    }
-    const winter = graph(enhance(source, filename, new Date('2027-01-01T12:00:00Z')));
-    assert.equal(winter.find(item => item['@id'].endsWith('#webpage')).mentions, undefined);
+test('the calendar refers to the stand without duplicating its event graph', () => {
+  const filename = 'kalender.html';
+  const source = read(filename);
+  for (const day of ['2026-12-03', '2026-12-20']) {
+    const items = graph(enhance(source, filename, new Date(day + 'T12:00:00Z')));
+    assert.equal(items.find(item => item['@id'].endsWith('#webpage')).mentions['@id'], standId);
+    assert.ok(!items.some(item => item['@type'] === 'Event'), filename);
   }
+  const winter = graph(enhance(source, filename, new Date('2027-01-01T12:00:00Z')));
+  assert.equal(winter.find(item => item['@id'].endsWith('#webpage')).mentions, undefined);
 });
 
 test('the club stays the main subject of the home and about pages throughout seasonal campaigns', () => {
@@ -421,7 +422,7 @@ test('seasonal decoration covers every page and expires at midnight in Belgium',
   assert.deepEqual(removed, ['holiday-season']);
 });
 
-test('the published home, overview and detail roll over in the browser between deployments', () => {
+test('the published calendar, overview and detail roll over in the browser between deployments', () => {
   const otherEvent = { '@type': 'Event', '@id': origin + '/events.html#other', eventStatus: 'https://schema.org/EventScheduled' };
   function visit(filename, now, hasNextEvent = false) {
     const published = enhance(read(filename), filename, new Date('2026-12-03T12:00:00Z'));
@@ -432,7 +433,6 @@ test('the published home, overview and detail roll over in the browser between d
     const label = { textContent: 'Opkomend event', classList: { add() {}, toggle() {} } };
     const beforeCopy = { hidden: false }, afterCopy = { hidden: true };
     const empty = { hidden: true };
-    const feature = { hidden: false };
     const eventElements = { '[data-event-status]': label, '[data-event-upcoming]': beforeCopy, '[data-event-archived]': afterCopy };
     const card = {
       id: 'kerstcorrida',
@@ -452,7 +452,6 @@ test('the published home, overview and detail roll over in the browser between d
       'script[type="application/ld+json"]': schema,
       '[data-event-upcoming]': beforeCopy, '[data-event-archived]': afterCopy,
       ...(published.includes('data-event-status') ? { '[data-event-status]': label } : {}),
-      ...(filename === 'index.html' ? { '[data-holiday-feature]': feature } : {}),
       ...(filename === 'events.html' ? overviewElements : {}),
     };
     const document = { querySelector: selector => elements[selector] || null, querySelectorAll: selector => selector.split(',').map(item => elements[item.trim()]).filter(Boolean) };
@@ -462,9 +461,9 @@ test('the published home, overview and detail roll over in the browser between d
     const context = vm.createContext(browser);
     vm.runInContext(read('assets/js/club-calendar.js'), context);
     vm.runInContext(read('assets/js/event-dates.js'), context);
-    return { original, label, beforeCopy, afterCopy, empty, feature, archived, entities: JSON.parse(schema.textContent)['@graph'] };
+    return { original, label, beforeCopy, afterCopy, empty, archived, entities: JSON.parse(schema.textContent)['@graph'] };
   }
-  for (const filename of ['index.html', 'events.html', standPage]) {
+  for (const filename of ['kalender.html', 'events.html', standPage]) {
     const earlier = visit(filename, '2026-11-30T12:00:00Z');
     assert.equal(earlier.archived.length, 0);
     assert.equal(earlier.afterCopy.hidden, true);
@@ -487,14 +486,14 @@ test('the published home, overview and detail roll over in the browser between d
     }
   }
   assert.equal(visit('events.html', '2026-12-18T23:00:00Z', true).empty.hidden, true);
+});
+
+test('the home activities link to the events overview without a seasonal promotion', () => {
   const homepage = read('index.html');
-  for (const [instant, expired] of [['2026-12-31T22:59:59Z', false], ['2026-12-31T23:00:00Z', true]]) {
-    assert.equal(visit('index.html', instant).feature.hidden, expired);
+  for (const instant of ['2026-12-20T12:00:00Z', '2026-12-31T23:00:00Z']) {
     const html = enhance(homepage, 'index.html', new Date(instant));
-    const feature = html.match(/<section\b[^>]*\bdata-holiday-feature\b[^>]*>/)[0];
-    assert.equal(feature.includes('hidden'), expired);
-    assert.match(html, /href="events\.html"[^>]*data-event-archived>Bekijk onze events<\/a>/);
-    assert.match(html, /href="kerstcorrida\.html#terugblik-2025"/);
+    assert.doesNotMatch(html, /data-holiday-feature|kerstcorrida/i);
+    assert.match(html, /href="events\.html">Bekijk onze events<\/a>/);
   }
 });
 

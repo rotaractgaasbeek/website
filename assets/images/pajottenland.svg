@@ -31,7 +31,7 @@
     <g transform="translate(826 63)">
       <path d="M0 1v-26h-3l12-28 12 28h-3V0M-3-25h24M9-53v-5m9 31h24l7-9h32l7 9h23m-93 9h25m44 0h24m-71 17v-26h-3l13-21 13 21h-3V0m-23-27h26m5 26v-26h-3l13-21 13 21h-3V0m-23-27h26m-30 6h7M50-48v-6m28 6v-6m33 55v-26h-3l12-28 12 28h-3V4m-21-29h24m-12-28v-5" fill="#193c5b"/>
       <path d="M6-18v4m6-4v4m-3 6v5m17-9v6m7-6v6m14-14v4m6-4v4m-3 6v5m12 4v-9q2-5 5 0v9m8-19v4m6-4v4m-3 6v5m17-7v6m8-6v6m14-12v4m6-4v4m-3 6v5"/>
-      <path d="M50-54v-5l11 2-11 3" fill="#ee89ad" stroke="#ee89ad"/>
+      <path d="M50-54v-5l11 2-11 3" fill="#DE1B6F" stroke="#DE1B6F"/>
     </g>
     <use xlink:href="#tree" transform="translate(787 68) scale(.86)"/>
     <use xlink:href="#tree" transform="translate(807 66) scale(1.05)"/>

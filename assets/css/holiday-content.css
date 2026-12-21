@@ -3,7 +3,7 @@
   .holiday-season .join-invite {
     border-color: #dfd6c6;
     background:
-      linear-gradient(165deg, #ab345e 0 42%, #92294f 42% 76%, #a43259 76%) left / 5px 100% no-repeat,
+      linear-gradient(165deg, var(--cranberry) 0 42%, var(--cranberry-hover) 42% 76%, var(--cranberry) 76%) left / 5px 100% no-repeat,
       #fffdf8;
   }
 

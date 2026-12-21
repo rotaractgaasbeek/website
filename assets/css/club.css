@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   gap: .9rem;
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
   font-size: .94rem;
   font-weight: 750;
   line-height: 1.4;
@@ -23,7 +23,7 @@
 .arrow-link:hover::after, .nav__cta:hover::after, a:hover h3.arrow-link::after { transform: translate(2px,-2px); }
 .arrow-link--down::after { rotate: 135deg; }
 .button.arrow-link { color: white; padding: 1.05rem 1.45rem; gap: 1.4rem; }
-.arrow-link:not(.button):hover { color: var(--cranberry); }
+.arrow-link:not(.button):hover { color: var(--cranberry-hover); }
 [hidden] { display: none !important; }
 
 /* Keep a single continuous surface between the opening photo and footer. */
@@ -33,25 +33,6 @@
     radial-gradient(ellipse 75% 33% at 0% 40%, #f8eef1a6, transparent),
     linear-gradient(175deg, #f8f6f3, #fff 47%, #fdfbf9 77%, #f5efec);
 }
-
-body:not(.nav-open) .site-header--photo:not(.is-scrolled) {
-  --bar-tint: 2%;
-  --bar-blur: 1.5px;
-  --menu-ink: white;
-  --menu-accent: var(--rose);
-}
-.site-header--photo .nav__link:not(.nav__cta) {
-  color: var(--menu-ink, var(--ink));
-  transition: color .3s;
-}
-.site-header--photo .nav__link:not(.nav__cta):hover,
-.site-header--photo .brand__local { color: var(--menu-accent, var(--cranberry)); }
-.site-header--photo .nav__toggle {
-  color: var(--menu-ink, var(--ink));
-  background: transparent;
-  border-color: color-mix(in srgb, currentColor 50%, transparent);
-}
-.site-header--photo :focus-visible { outline-color: var(--menu-ink, var(--cranberry)); }
 
 .club-home main > .section {
   padding-block: clamp(2.6rem, 4.7vw, 5rem);
@@ -99,13 +80,12 @@ body:not(.nav-open) .site-header--photo:not(.is-scrolled) {
   font-weight: 700;
 }
 
-.club-hero .eyebrow { color: var(--rose); }
 .club-hero h1 em { display: block; font-size: 1.46em; }
 .club-hero .lead { color: #e2eaf3; max-width: min(38vw, 28rem); font-size: clamp(1.05rem, 1.4vw, 1.22rem); margin-block: 1.6rem 0; }
 .club-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; margin-top: 2rem; }
 .club-actions .arrow-link { min-height: 46px; }
 .club-actions .arrow-link:not(.button) { color: white; }
-.club-actions .arrow-link:not(.button):hover { color: var(--rose); }
+.club-actions .arrow-link:not(.button)::after { background: var(--cranberry); }
 .club-hero :focus-visible, .page-hero :focus-visible, .site-footer :focus-visible { outline-color: white; }
 
 /* Home teaser and full-length impact story */
@@ -117,14 +97,14 @@ body:not(.nav-open) .site-header--photo:not(.is-scrolled) {
   align-items: center;
 }
 
-.report-copy > p:not(.eyebrow), .cause-row p, .club-welcome .join-invite p:not(.eyebrow), .club-winter p {
+.report-copy > p:not(.eyebrow), .cause-row p, .club-welcome .join-invite p:not(.eyebrow) {
   margin: 0;
   color: var(--muted);
   font-size: clamp(1rem, 1.28vw, 1.1rem);
   line-height: 1.76;
 }
 
-.home-report .section-title em { display: block; color: var(--cranberry-dark); }
+.home-report .section-title em { display: block; color: var(--cranberry); }
 .report-copy .section-title, .club-welcome .section-title { margin-bottom: 1.5rem; }
 .home-report .arrow-link, .club-welcome .arrow-link { margin-top: 1.7rem; }
 .impact-photo { margin: 0; position: relative; }
@@ -160,18 +140,7 @@ body:not(.nav-open) .site-header--photo:not(.is-scrolled) {
   letter-spacing: -.036em;
 }
 .club-trips h3::after { color: var(--cranberry); font-size: .73em; }
-.club-winter {
-  margin-top: clamp(2rem,4vw,4rem);
-
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: .7rem 2rem;
-}
-.club-winter h3 { margin: 0; letter-spacing: -.025em; }
-.club-winter p, .club-winter a { font-size: .94rem; }
-.club-winter div { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-left: auto; }
-.club-winter a, .club-questions a { color: var(--cranberry-dark); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.club-questions a { color: var(--cranberry); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
 
 .club-welcome .join-invite, .support-section .support-panel {
   background: transparent;
@@ -344,14 +313,22 @@ a[data-photo]:is(:focus-visible,:hover)::after { opacity: 1; }
   font-size: .95rem;
 }
 .site-footer :is(a, span, .cookie-settings-link) { color: #e1ebf5; }
-.site-footer :is(a, .cookie-settings-link):hover { color: var(--rose); }
+.site-footer :is(a, .cookie-settings-link):hover { color: white; text-decoration: underline 2px var(--cranberry); text-underline-offset: .3em; }
 .site-footer h2 { margin: 0 0 .9rem; font-size: 1rem; }
 .site-footer h3 {
   margin-bottom: .6rem;
-  color: var(--rose);
+  color: white;
   font: 600 .8rem/1.5 var(--mono);
   text-transform: uppercase;
   letter-spacing: .12em;
+}
+.site-footer h3::after {
+  content: "";
+  display: block;
+  width: 1.65rem;
+  height: 2px;
+  margin-top: .5rem;
+  background: var(--cranberry);
 }
 .footer-brand, .footer-intro > a {
   display: inline-flex;
@@ -386,7 +363,7 @@ a[data-photo]:is(:focus-visible,:hover)::after { opacity: 1; }
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.footer-intro svg { color: var(--rose); }
+.footer-intro svg { color: var(--cranberry); }
 .footer-top {
   display: grid;
   place-items: center;
@@ -395,7 +372,7 @@ a[data-photo]:is(:focus-visible,:hover)::after { opacity: 1; }
   border-radius: 50%;
   border: 1px solid #ffffff66;
 }
-.footer-top:hover { border-color: currentColor; }
+.footer-top:hover { border-color: var(--cranberry); }
 .site-footer .footer-meta {
   order: 1;
   display: flex;
@@ -444,7 +421,6 @@ a[data-photo]:is(:focus-visible,:hover)::after { opacity: 1; }
 }
 
 @media (max-width: 1000px) {
-  .club-winter div { margin-left: 0; }
   .club-hero__inner { min-height: 60vw; padding-block: 8rem 4rem; }
   .club-actions { gap: .75rem 1.25rem; }
   .club-actions .button { padding-inline: 1.1rem; gap: .8rem; }
@@ -488,7 +464,6 @@ a[data-photo]:is(:focus-visible,:hover)::after { opacity: 1; }
   .club-trips { grid-template-columns: minmax(0,1fr); gap: 1.9rem; }
   .club-trips a > div { aspect-ratio: 1.78; }
   .club-trips h3.arrow-link { font-size: 1.25rem; margin-top: .75rem; }
-  .club-winter { display: grid; }
   .report-heading .section-title { font-size: clamp(2rem,8vw,3.2rem); }
   .club-questions summary { font-size: 1rem; }
 }

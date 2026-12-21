@@ -1,17 +1,16 @@
 .holiday-page {
-  --holiday-red: #992650;
   --holiday-green: #234f40;
   --holiday-paper: #faf6ea;
   --holiday-brass: #dbb977;
 }
 
 [data-event-upcoming][hidden],
-[data-event-archived][hidden],
-[data-holiday-feature][hidden] {
+[data-event-archived][hidden] {
   display: none;
 }
 
 .holiday-feature__grid {
+  padding-top: var(--bar-height-open);
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: clamp(2rem, 5vw, 4.5rem);
@@ -91,7 +90,7 @@
   .holiday-season .holiday-feature__detail strong,
   .holiday-season .holiday-event .event-card__action,
   .holiday-season .holiday-calendar-invite strong {
-    color: var(--holiday-red);
+    color: var(--cranberry);
   }
 
   .holiday-season .holiday-feature .section-title { color: inherit; }
@@ -106,7 +105,7 @@
   /* Two folded mounts grip opposite edges of the original paper affiche. */
   .holiday-season .holiday-poster {
     position: relative;
-    color: var(--holiday-red);
+    color: var(--cranberry);
     box-shadow: 0 0 0 1px #bdae91, 1px 3px 6px #44351825;
   }
 
@@ -151,7 +150,7 @@
   }
 
   .holiday-season .holiday-calendar-invite {
-    border-inline-start: 3px solid var(--holiday-red);
+    border-inline-start: 3px solid var(--cranberry);
     background: var(--holiday-paper);
   }
 

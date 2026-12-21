@@ -39,9 +39,4 @@
     const empty = document.querySelector('[data-no-upcoming]');
     if (empty && upcoming) empty.hidden = Boolean(upcoming.querySelector('.event-card'));
   }
-
-  if (calendar.brusselsDate(now) > '2026-12-31') {
-    const feature = document.querySelector('[data-holiday-feature]');
-    if (feature) feature.hidden = true;
-  }
 })();

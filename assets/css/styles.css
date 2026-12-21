@@ -1,10 +1,10 @@
 :root {
-  --cranberry: #D41367;
-  --cranberry-dark: #9F0F4D;
-  --cranberry-soft: #FBE8F1;
+  /* Solid pink sampled from the original transparent Rotaract wordmark. */
+  --cranberry: #DE1B6F;
+  --cranberry-hover: color-mix(in srgb, var(--cranberry) 85%, black);
+  --cranberry-soft: color-mix(in srgb, var(--cranberry) 2%, white);
   --ink: #111f2e;
   --night: #0c1928;
-  --rose: #ff98ba;
   --gutter: clamp(1.25rem, 5.2vw, 5.5rem);
   --serif: "Playfair Display", Georgia, serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -19,6 +19,7 @@
   --shadow: 0 18px 50px rgba(24, 33, 44, 0.11);
   --radius: 5px;
   --max: 1280px;
+  --bar-height-open: clamp(86px, 8vw, 106px);
 }
 
 * {
@@ -84,6 +85,7 @@ textarea {
   --bar-height: 76px;
   position: sticky;
   top: 0;
+  margin-bottom: calc(-1 * var(--bar-height));
   z-index: 30;
   background-color: var(--paper);
   color: var(--ink);
@@ -91,16 +93,16 @@ textarea {
   transition: background-color .3s, box-shadow .3s, backdrop-filter .3s, margin-bottom .3s;
 }
 
-.site-header:has(+ main > :is(.club-hero, .page-hero):first-child) {
-  margin-bottom: calc(-1 * var(--bar-height));
-}
-
-body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, .page-hero):first-child) {
-  --bar-height: clamp(86px, 8vw, 106px);
-  background-color: rgb(255 255 255 / var(--bar-tint, 6%));
-  backdrop-filter: blur(var(--bar-blur, 4px)) saturate(1.05);
+body:not(.nav-open) .site-header:not(.is-scrolled) {
+  --bar-height: var(--bar-height-open);
+  --menu-ink: var(--opening-ink, white);
+  background-color: rgb(255 255 255 / 2%);
+  backdrop-filter: blur(1.5px) saturate(1.05);
   box-shadow: none;
 }
+
+.site-header--light { --opening-ink: var(--ink); }
+.site-header :focus-visible { outline-color: var(--menu-ink, var(--cranberry)); }
 
 .nav {
   width: min(100% - var(--gutter) * 2, var(--max));
@@ -131,7 +133,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 .brand__local {
   max-width: 8em;
   padding-left: .85rem;
-  border-left: 1px solid rgb(212 19 103 / 32%);
+  border-left: 1px solid color-mix(in srgb, var(--cranberry) 32%, transparent);
   color: var(--cranberry);
   font-size: .93rem;
   line-height: 1.12;
@@ -142,10 +144,10 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
   display: none;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  border: 1px solid color-mix(in srgb, currentColor 50%, transparent);
+  background: transparent;
   border-radius: var(--radius);
-  color: var(--ink);
+  color: var(--menu-ink, var(--ink));
   cursor: pointer;
 }
 
@@ -196,7 +198,8 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 .nav__link {
   position: relative;
   padding: .8rem 0;
-  color: var(--ink);
+  color: var(--menu-ink, var(--ink));
+  transition: color .3s;
   font-size: clamp(.8rem, 1vw, .92rem);
   font-weight: 650;
   white-space: nowrap;
@@ -218,7 +221,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 }
 
 .nav__link:hover {
-  color: var(--cranberry);
+  color: var(--menu-ink, var(--cranberry));
 }
 
 .nav .nav__cta {
@@ -231,16 +234,13 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 }
 
 .nav .nav__cta:hover {
-  background: var(--cranberry-dark);
+  background: var(--cranberry-hover);
   color: white;
 }
 
 @media (max-width: 920px) {
   .nav__toggle {
     display: block;
-    border-color: rgb(17 31 46 / 22%);
-    background: rgb(255 255 255 / 40%);
-    color: var(--ink);
   }
 
   .nav__links {
@@ -297,7 +297,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 
 .button--primary:hover {
   color: var(--paper);
-  background: var(--cranberry-dark);
+  background: var(--cranberry-hover);
 }
 
 .button--secondary {
@@ -314,11 +314,11 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 .button--light {
   color: var(--cranberry);
   background: var(--paper);
-  border-color: rgba(212, 19, 103, 0.18);
+  border-color: color-mix(in srgb, var(--cranberry) 18%, transparent);
 }
 
 .button--light:hover {
-  color: var(--cranberry-dark);
+  color: var(--cranberry-hover);
   box-shadow: 0 12px 30px rgba(24, 33, 44, 0.09);
 }
 
@@ -372,8 +372,8 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 
 .eyebrow {
   margin: 0 0 1.2rem;
-  color: var(--cranberry-dark);
-  font: 500 .75rem/1.5 var(--mono);
+  color: var(--cranberry);
+  font: 600 .75rem/1.5 var(--mono);
   letter-spacing: .11em;
   text-transform: uppercase;
 }
@@ -383,14 +383,14 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
   display: inline-block;
   vertical-align: middle;
   width: 2.1rem;
-  height: 1px;
-  background: currentColor;
+  height: 2px;
+  background: var(--cranberry);
   margin-right: .9rem;
 }
 
-.section--ink .eyebrow,
-.page-hero .eyebrow {
-  color: var(--rose);
+/* On dark photos the line carries the brand colour and the text stays legible. */
+:is(.section--ink, .club-hero, .page-hero) .eyebrow {
+  color: var(--paper);
 }
 
 .section-head {
@@ -685,14 +685,14 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
               linear-gradient(180deg, #09132694, transparent 62%, #09132640);
 }
 
-/* The glass menu retains dark lettering over the different event photos. */
-.site-header + main > .page-hero:first-child::before {
+/* Shade the photograph behind the transparent menu, fading out above the title. */
+.page-hero::before {
   content: "";
   position: absolute;
   z-index: 1;
   inset: 0 0 auto;
-  height: clamp(128px, 11vw, 148px);
-  background: linear-gradient(rgb(255 255 255 / 86%), rgb(255 255 255 / 75%) 45%, transparent);
+  height: clamp(10rem, 15vw, 14rem);
+  background: linear-gradient(#071c32c9, #071c3280 46%, transparent);
   pointer-events: none;
 }
 
@@ -755,7 +755,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 
 .sponsor-logo:hover {
   transform: translateY(-2px);
-  border-color: rgba(212, 19, 103, 0.28);
+  border-color: color-mix(in srgb, var(--cranberry) 28%, transparent);
   box-shadow: 0 14px 36px rgba(24, 33, 44, 0.08);
 }
 
@@ -840,7 +840,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
   justify-self: start;
   padding: 0.35rem 0.55rem;
   border-radius: var(--radius);
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
   background: var(--cranberry-soft);
   font-size: 0.76rem;
   font-weight: 900;
@@ -1077,13 +1077,13 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 .event-card--link:hover,
 .event-card--link:focus-visible {
   color: inherit;
-  border-color: rgba(212, 19, 103, 0.35);
+  border-color: color-mix(in srgb, var(--cranberry) 35%, transparent);
   box-shadow: var(--shadow);
   transform: translateY(-2px);
 }
 
 .event-card--link:focus-visible {
-  outline: 3px solid rgba(212, 19, 103, 0.25);
+  outline: 3px solid color-mix(in srgb, var(--cranberry) 25%, transparent);
   outline-offset: 3px;
 }
 
@@ -1116,7 +1116,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
   align-items: center;
   min-height: 28px;
   padding: 0.35rem 0.6rem;
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
   background: var(--cranberry-soft);
   border-radius: 999px;
   font-size: 0.78rem;
@@ -1163,7 +1163,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
   justify-self: start;
   margin-top: 0.85rem;
   padding: 0.45rem 0.65rem;
-  border: 1px solid rgba(212, 19, 103, 0.18);
+  border: 1px solid color-mix(in srgb, var(--cranberry) 18%, transparent);
   border-radius: var(--radius);
   color: var(--ink);
   background: #FFF7FB;
@@ -1172,7 +1172,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 }
 
 .event-card__powered strong {
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
 }
 
 .event-card__action {
@@ -1218,7 +1218,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 
 .event-detail__main .button--secondary:hover {
   color: var(--cranberry);
-  border-color: rgba(212, 19, 103, 0.35);
+  border-color: color-mix(in srgb, var(--cranberry) 35%, transparent);
   box-shadow: 0 12px 30px rgba(24, 33, 44, 0.08);
 }
 
@@ -1614,7 +1614,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 }
 
 .taxi-sidebar__note a {
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -1844,7 +1844,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 .field input:focus,
 .field textarea:focus,
 .field select:focus {
-  outline: 3px solid rgba(212, 19, 103, 0.16);
+  outline: 3px solid color-mix(in srgb, var(--cranberry) 16%, transparent);
   border-color: var(--cranberry);
   background: var(--paper);
 }
@@ -2036,7 +2036,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 
 .cinema-time-card {
   padding: 1rem;
-  border: 1px solid rgba(212, 19, 103, 0.18);
+  border: 1px solid color-mix(in srgb, var(--cranberry) 18%, transparent);
   border-top: 4px solid var(--cranberry);
   border-radius: var(--radius);
   background: #FFF4CF;
@@ -2158,8 +2158,8 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 }
 
 .payment-method-choice label:has(input:checked) {
-  border-color: rgba(212, 19, 103, 0.42);
-  box-shadow: 0 0 0 3px rgba(212, 19, 103, 0.1);
+  border-color: color-mix(in srgb, var(--cranberry) 42%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cranberry) 10%, transparent);
 }
 
 .payment-method-choice input {
@@ -2389,7 +2389,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 
 .support-panel__pending a,
 .support-panel__aside a {
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
@@ -2613,7 +2613,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 }
 
 .cookie-banner a {
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
   text-decoration: underline;
 }
 
@@ -2642,7 +2642,7 @@ body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, 
 
 .cookie-banner__button--secondary {
   border: 1px solid var(--cranberry);
-  color: var(--cranberry-dark);
+  color: var(--cranberry);
   background: #fff;
 }
 

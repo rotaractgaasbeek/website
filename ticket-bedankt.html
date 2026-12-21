@@ -5,13 +5,14 @@
     <meta name="description" content="Bevestiging van je bestelling bij Rotaract Gaasbeek Pajottenland. Je ticketgegevens worden per e-mail bevestigd zodra de betaling verwerkt is.">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
-    <meta name="theme-color" content="#D41367">
+    <meta name="theme-color" content="#DE1B6F">
     <title>Bestelling ontvangen | Rotaract Gaasbeek Pajottenland</title>
     <link rel="icon" href="/assets/images/favicon-48.png" type="image/png" sizes="48x48">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="assets/css/styles.css">
     <link rel="stylesheet" href="assets/css/holiday-decor.css">
+    <link rel="stylesheet" href="assets/css/holiday-brand.css">
     <script defer src="assets/js/holiday-decor.js"></script>
     <script src="assets/js/google-tag-bootstrap.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18456720108"></script>
@@ -26,8 +27,30 @@
     <script defer src="/_vercel/insights/script.js"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@1,500&amp;display=swap" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="assets/css/club.css">
+    <noscript><link rel="stylesheet" href="assets/css/no-js.css"></noscript>
   </head>
   <body>
+    <a class="skip-link" href="#main">Naar inhoud</a>
+    <header class="site-header">
+      <nav class="nav" aria-label="Hoofdnavigatie">
+        <a class="brand" href="/" aria-label="Rotaract Gaasbeek Pajottenland home">
+          <span class="holiday-wordmark"><img class="brand__logo" src="assets/images/responsive/rotaract-masterbrand-transparent-760.png" alt="Rotaract" srcset="assets/images/responsive/rotaract-masterbrand-transparent-380.png 380w, assets/images/responsive/rotaract-masterbrand-transparent-760.png 760w" sizes="(max-width: 755px) 136px, (max-width: 1055px) 18vw, 190px" width="760" height="242" decoding="async"></span>
+          <span class="brand__local">Gaasbeek Pajottenland</span>
+        </a>
+        <button class="nav__toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-menu" data-nav-toggle>
+          <span class="nav__toggle-lines" aria-hidden="true"></span>
+        </button>
+        <div class="nav__links" id="site-menu" data-nav-links>
+          <a class="nav__link" href="events.html">Events</a>
+          <a class="nav__link" href="impact.html">Onze impact</a>
+          <a class="nav__link" href="over-ons.html">Over ons</a>
+          <a class="nav__link" href="kalender.html">Kalender</a>
+          <a class="nav__link" href="transparantie.html">Transparantie</a>
+          <a class="nav__link nav__cta button button--primary" href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
     <main id="main" tabindex="-1">
       <section class="page-hero">
         <div class="page-hero__image">
@@ -47,6 +70,7 @@
         </div>
       </section>
     </main>
+    <script defer src="assets/js/main.js"></script>
     <script>
       (() => {
         const status = document.querySelector("[data-confirm-status]");

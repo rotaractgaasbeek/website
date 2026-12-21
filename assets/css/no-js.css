@@ -2,10 +2,13 @@
 .calendar-nav { display: none; }
 .site-header { position: relative; }
 @media (max-width: 920px) {
-  body:not(.nav-open) .site-header--photo:not(.is-scrolled) { --menu-ink: var(--ink); --menu-accent: var(--cranberry); }
-  .site-header:has(+ main > :is(.club-hero, .page-hero):first-child) { margin-bottom: 0; }
-  body:not(.nav-open) .site-header:not(.is-scrolled):has(+ main > :is(.club-hero, .page-hero):first-child) { background-color: var(--paper); }
-  .site-header + main > .page-hero:first-child::before { display: none; }
+  body:not(.nav-open) .site-header:not(.is-scrolled) {
+    --menu-ink: var(--ink);
+    margin-bottom: 0;
+    background-color: var(--paper);
+  }
+  .page-hero::before { display: none; }
+  .holiday-feature .holiday-feature__grid { padding-top: 0; }
   .nav { height: auto; min-height: 76px; flex-wrap: wrap; padding-block: 1rem; }
   .nav__toggle { display: none; }
   .nav__links { position: static; display: grid; box-shadow: none; }

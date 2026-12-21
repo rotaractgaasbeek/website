@@ -73,7 +73,7 @@ function graphFor(html, filename, now = new Date()) {
     page.mainEntity = { '@id': event['@id'] };
   }
   const standId = `${origin}/${calendar.kerstcorrida.href}#rotaract-stand`;
-  const seasonalListing = ['index.html', 'kalender.html'].includes(filename) && now.getTime() < Date.parse(holidayEnd);
+  const seasonalListing = filename === 'kalender.html' && now.getTime() < Date.parse(holidayEnd);
   if ((seasonalListing || filename === 'events.html') && html.includes(`href="${calendar.kerstcorrida.href}"`)) {
     page.mentions = { '@id': standId };
   }
@@ -174,11 +174,8 @@ function enhance(html, filename, now = new Date()) {
   if (filename === 'events.html') {
     html = renderKerstcorridaCard(html, now);
   }
-  if (['index.html', 'kalender.html', 'kerstcorrida.html'].includes(filename)) {
+  if (['kalender.html', 'kerstcorrida.html'].includes(filename)) {
     html = setEventCopyForStatus(html, calendar.status(calendar.kerstcorrida.date, now));
-  }
-  if (filename === 'index.html' && now.getTime() >= Date.parse(holidayEnd)) {
-    html = html.replace('data-holiday-feature>', 'data-holiday-feature hidden>');
   }
   if (/name="robots" content="noindex/.test(html)) return html;
   const json = JSON.stringify(graphFor(html, filename, now), null, 2).replace(/</g, '\\u003c');
