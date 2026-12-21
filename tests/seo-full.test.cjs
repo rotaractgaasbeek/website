@@ -88,6 +88,75 @@ test('past events have real dates and no invalid status or misleading ticket off
   assert.ok(!taxi.some(item => item['@type'] === 'Event'), 'do not identify the club as Rotary Royal organizer');
 });
 
+test('the homepage always opens with the single original group photo', () => {
+  for (const date of ['2026-12-21', '2027-01-02']) {
+    const html = enhance(read('index.html'), 'index.html', new Date(date + 'T12:00:00Z'));
+    const opening = html.split('<main')[1].split('</section>')[0];
+    assert.equal((opening.match(/<img\b/g) || []).length, 1);
+    assert.match(opening, /<img [^>]+home-hero-2026-1600\.webp"[^>]+fetchpriority="high"/);
+    assert.doesNotMatch(opening, /<button|data-slide/);
+    assert.doesNotMatch(html, /club-slides\.js/);
+  }
+});
+
+test('the club name is the homepage headline in the source and in every seasonal build', () => {
+  const source = read('index.html');
+  for (const html of [source, ...['2026-12-21', '2027-01-02'].map(day => enhance(source, 'index.html', new Date(day + 'T12:00:00Z')))]) {
+    const heading = html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1].replace(/<[^>]*>/g, '').trim();
+    const items = graph(html);
+    const page = items.find(item => item['@type'] === 'WebPage');
+    const club = items.find(item => item['@id'] === page.mainEntity['@id']);
+    assert.equal(heading, 'Rotaract Gaasbeek Pajottenland');
+    assert.equal(heading, club.name);
+    assert.equal(page.headline, heading);
+    assert.equal(club.contactPoint.url, origin + '/contact.html#contactformulier');
+    assert.ok(page.description.includes(club.name));
+  }
+});
+
+test('local club descriptions and the district reference agree with the visible pages', () => {
+  for (const filename of ['index.html', 'over-ons.html', 'contact.html']) {
+    const html = read(filename);
+    const page = graph(html).find(item => item['@id'].endsWith('#webpage'));
+    for (const field of ['description', 'og:description', 'twitter:description']) {
+      assert.equal(meta(html, field), page.description, filename);
+    }
+    if (filename === 'over-ons.html') {
+      assert.equal(page.citation, 'https://rotaractbelux.org/nl/organisation/');
+      assert.ok(html.includes(`href="${page.citation}"`));
+    }
+  }
+});
+
+test('the Aalst cheque links to the visible HLN source on the impact and rally pages', () => {
+  assert.ok(read('index.html').includes('href="impact.html#internaat-aalst"'));
+  const article = 'https://www.hln.be/aalst/kerstcadeau-voor-internaat-in-aalst-rotaract-brengt-cheque-van-2-000-euro-mee~ac94a46f/';
+  for (const [file, id] of [['impact.html', 'internaat-aalst'], ['rally.html', 'goede-doel']]) {
+    const html = enhance(read(file), file);
+    const section = html.split(`id="${id}"`)[1]?.split('</section>')[0];
+    assert.ok(section?.includes(`href="${article}"`), file);
+    assert.match(section.replaceAll('&nbsp;', ' '), /€\s2\.000/);
+    const page = graph(html).find(item => item['@id'].endsWith('#webpage'));
+    assert.equal(page.citation, article);
+  }
+});
+
+test('the same credited cheque photo stays on home and impact after the holidays', () => {
+  const photos = ['index.html', 'impact.html'].map(file => {
+    const html = enhance(read(file), file, new Date('2027-01-10T12:00:00Z'));
+    const section = html.split(file === 'index.html' ? 'id="cheque-aalst"' : 'id="internaat-aalst"')[1]?.split('</section>')[0];
+    assert.ok(section, file);
+    assert.doesNotMatch(section, /in de pers/i);
+    assert.match(section, /<figcaption>Foto © RLA/);
+    assert.match(section, /<img [^>]*alt="[^"]*cheque[^"]*Aalst"/);
+    return section.match(/<img [^>]*src="([^"]+)"/)[1];
+  });
+  assert.equal(photos[0], photos[1]);
+  const headers = JSON.parse(read('vercel.json')).headers[0].headers;
+  const policy = headers.find(item => item.key === 'Content-Security-Policy').value;
+  assert.ok(policy.match(/img-src ([^;]+)/)[1].split(' ').includes(photos[0]));
+});
+
 test('FAQ answers exactly match the visible membership questions', () => {
   const html = read('contact.html');
   const faq = graph(html).find(item => item['@type'] === 'FAQPage');
@@ -120,6 +189,29 @@ test('the original navigation labels, targets and order are preserved on every p
     assert.match(html, /aria-controls="site-menu"/);
     assert.match(html, /class="nav__links" id="site-menu"/);
     assert.match(html, /<noscript><link rel="stylesheet" href="assets\/css\/no-js\.css">/);
+  }
+});
+
+test('all pages with a footer retain the same club links and cookie settings area', () => {
+  const footer = name => read(name).match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+  const home = footer('index.html');
+  assert.match(home, /href="\/#club-in-beeld"/);
+  assert.match(home, /class="footer-links"/);
+  assert.match(home, /href="#main"/);
+  for (const name of publicFiles.filter(name => name !== 'ticket-bedankt.html')) {
+    assert.equal(footer(name), home, name);
+  }
+});
+
+test('photo albums link to real images even without the viewer script', () => {
+  for (const file of ['index.html', 'kerstcorrida.html', 'impact.html']) {
+    const html = read(file);
+    const photos = [...html.matchAll(/<a data-photo href="([^"]+)"><img\b/g)].map(match => match[1]);
+    assert.ok(photos.length > 1, file);
+    assert.equal(new Set(photos).size, photos.length, file);
+    for (const photo of photos) assert.ok(fs.existsSync(path.join(root, photo)), photo);
+    assert.match(html, /<dialog [^>]+data-rally-lightbox>/);
+    assert.match(html, /src="assets\/js\/rally-gallery.js"/);
   }
 });
 
@@ -241,8 +333,25 @@ test('builds archive the Kerstcorrida at Belgian midnight without duplicating it
   assert.equal((after.match(/id="kerstcorrida"/g) || []).length, 1);
   assert.ok(!graph(after).some(item => item['@type'] === 'Event'));
   assert.equal(enhance(after, 'events.html', cutoff), after);
-  const anotherCard = source.replace('<p data-no-upcoming hidden>', '<article class="event-card">Een nieuw evenement</article><p data-no-upcoming hidden>');
+  const anotherCard = source.replace('<!-- upcoming-events -->', '<!-- upcoming-events --><article class="event-card">Een nieuw evenement</article>');
+  assert.match(upcoming(enhance(anotherCard, 'events.html', cutoff)), /Een nieuw evenement/);
   assert.match(upcoming(enhance(anotherCard, 'events.html', cutoff)), /data-no-upcoming hidden>/);
+});
+
+test('the plain event overview already shows the eight past activities with dates or season and no false invitation', () => {
+  const source = read('events.html');
+  const upcoming = source.slice(source.indexOf('data-upcoming-events'), source.indexOf('data-past-events'));
+  const past = source.slice(source.indexOf('data-past-events'), source.indexOf('</main>'));
+  assert.doesNotMatch(upcoming, /class="event-card/);
+  assert.match(upcoming, /data-no-upcoming>/);
+  assert.match(past, /id="kerstcorrida"/);
+  assert.match(past, /data-event-upcoming hidden/);
+  assert.match(past, /data-event-archived>/);
+  assert.equal((past.match(/>Afgelopen event<\/span>/g) || []).length, 8);
+  const dates = Array.from(past.matchAll(/<time datetime="([^"]+)"/g), match => match[1]);
+  assert.equal(dates.length, 6);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  assert.equal((past.match(/>Najaar 2025<\/span>/g) || []).length, 2);
 });
 
 test('the event overview and the dedicated archive retain separate metadata through the new year', () => {

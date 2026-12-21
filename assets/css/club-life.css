@@ -1,0 +1,24 @@
+.story-grid > *, .club-moment { min-width: 0; }
+
+#wat-is-rotaract .lead a {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.club-moment {
+  width: 100%;
+  object-fit: cover;
+  object-position: 50% 68%;
+}
+
+.club-moment--charter { aspect-ratio: 16 / 10; }
+.club-moment--dinner { aspect-ratio: 1 / 1; }
+.club-moment--cinema { aspect-ratio: 3 / 4; }
+
+@media (min-width: 921px) {
+  #werking .timeline-item { grid-template-columns: 2.4rem minmax(0, 1fr); }
+}
+
+@media (max-width: 920px) {
+  .club-moment--dinner, .club-moment--cinema { aspect-ratio: 4 / 3; }
+}

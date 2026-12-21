@@ -16,7 +16,7 @@ for (const file of publicFiles) {
     .replace(/<script\b[^>]*\bsrc="(?:https?:\/\/|\/_vercel\/|assets\/js\/(?:google-|donate\.js))[^"]*"[^>]*><\/script>/g, '')
     .replace(/<link rel="manifest"[^>]*>/g, '')
     .replace(/<meta name="robots"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
-    .replace(/href="\/"/g, 'href="index.html"')
+    .replace(/href="\/(#[^"]*)?"/g, 'href="index.html$1"')
     .replace(/href="\/(favicon\.[^"]+)"/g, 'href="../$1"')
     .replace(/([" ,])\/?assets\//g, '$1../assets/')
     .replace('href="/api/donate" data-donation-link', 'aria-disabled="true" title="Doneren is uitgeschakeld in dit voorbeeld"')

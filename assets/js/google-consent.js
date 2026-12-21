@@ -48,7 +48,7 @@
   banner.innerHTML = `
     <div class="cookie-banner__text">
       <h2>Advertentiecookies toestaan?</h2>
-      <p>De Google Ads-tag laadt meteen en kan ook zonder toestemming beperkte signalen zonder advertentiecookies naar Google sturen. Met jouw toestemming mag Google advertentiecookies gebruiken om onze advertenties te meten. We gebruiken deze keuze niet voor gepersonaliseerde advertenties. <a href="privacy.html">Lees ons cookiebeleid</a>.</p>
+      <p>Met je toestemming gebruikt Google cookies om onze advertenties te meten, zonder personalisatie. De Google Ads-tag laadt meteen en kan ook zonder toestemming beperkte signalen zonder cookies naar Google sturen. <a href="privacy.html">Cookiebeleid</a></p>
     </div>
     <div class="cookie-banner__actions">
       <button class="cookie-banner__button cookie-banner__button--secondary" type="button" data-cookie-deny>Geen advertentiecookies</button>
@@ -82,14 +82,14 @@
       window.gtag?.("consent", "update", denied);
     }
     if (previous === "granted" && value === "denied") window.location.reload();
-    else settings.focus();
+    else if (previous !== null) settings.focus({ preventScroll: true });
   }
 
   banner.querySelector("[data-cookie-deny]").addEventListener("click", () => choose("denied"));
   banner.querySelector("[data-cookie-allow]").addEventListener("click", () => choose("granted"));
   close.addEventListener("click", () => {
     banner.hidden = true;
-    settings.focus();
+    settings.focus({ preventScroll: true });
   });
   settings.addEventListener("click", () => {
     showBanner();

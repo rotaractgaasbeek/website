@@ -33,8 +33,28 @@ if (navToggle && navLinks) {
   });
 }
 
+const header = document.querySelector(".site-header");
+if (header) {
+  const syncHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 24);
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+}
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll("[data-reveal], .impact-photo, .event-card, .section-head").forEach(element => {
+    if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+  });
+}
+
 const currentPage = window.location.pathname.split("/").pop() || "index.html";
-const eventDetailPages = new Set(["rally.html", "openluchtcinema.html", "taxi-service.html"]);
+const eventDetailPages = new Set(["rally.html", "openluchtcinema.html", "taxi-service.html", "kerstcorrida.html"]);
 document.querySelectorAll(".nav__link").forEach((link) => {
   const href = link.getAttribute("href");
   if (href === currentPage || (href === "events.html" && eventDetailPages.has(currentPage))) {

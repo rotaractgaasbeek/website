@@ -20,11 +20,11 @@ const organization = {
   alternateName: ['Rotaract Gaasbeek-Pajottenland', 'Rotaract Gaasbeek', 'Rotaract Pajottenland'],
   url: `${origin}/`, email: 'info@rotaractgaasbeek.be', taxID: '1029.342.026',
   sameAs: ['https://rac-gaasbeek-pajottenland.rotary2140.org/nl/'],
-  description: 'Serviceclub voor jonge volwassenen in Gaasbeek en het Pajottenland, in Vlaams-Brabant. We combineren vrijwilligerswerk, vriendschap en persoonlijke groei met maatschappelijke projecten en evenementen.',
+  description: 'Rotaract Gaasbeek Pajottenland is een serviceclub voor jonge volwassenen vanaf 18 jaar in Vlaams-Brabant, België. De leden organiseren onder meer een oldtimerrally en een openluchtcinema voor lokale goede doelen.',
   logo: { '@type': 'ImageObject', url: `${origin}/assets/images/rotaract-icon-512.png`, width: 512, height: 512 },
   areaServed: ['Gaasbeek', 'Pajottenland', 'Vlaams-Brabant'],
   memberOf: { '@type': 'Organization', name: 'Rotary International', url: 'https://www.rotary.org/' },
-  contactPoint: { '@type': 'ContactPoint', contactType: 'algemene vragen en lidmaatschap', email: 'info@rotaractgaasbeek.be', availableLanguage: 'nl-BE' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'algemene vragen en lidmaatschap', url: `${origin}/contact.html#contactformulier`, email: 'info@rotaractgaasbeek.be', availableLanguage: 'nl-BE' },
 };
 const website = { '@type': 'WebSite', '@id': websiteId, url: `${origin}/`, name: organization.name, alternateName: 'Rotaract Gaasbeek-Pajottenland', publisher: { '@id': organizationId }, inLanguage: 'nl-BE' };
 const plainText = text => text.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
@@ -36,6 +36,9 @@ function graphFor(html, filename, now = new Date()) {
   const type = filename === 'over-ons.html' ? 'AboutPage' : filename === 'contact.html' ? 'ContactPage' : ['events.html', 'kalender.html', 'impact.html'].includes(filename) ? 'CollectionPage' : 'WebPage';
   const page = { '@type': type, '@id': `${url}#webpage`, url, name, description, isPartOf: { '@id': websiteId }, about: { '@id': organizationId }, publisher: { '@id': organizationId }, inLanguage: 'nl-BE' };
   if (filename === 'index.html' || filename === 'over-ons.html') page.mainEntity = { '@id': organizationId };
+  if (filename === 'index.html') page.headline = plainText(html.match(/<h1\b[^>]*>(.*?)<\/h1>/s)[1]);
+  const citation = html.match(/<a\b(?=[^>]*\bdata-(?:press|club)-source\b)[^>]*\bhref="(https:\/\/[^"]+)"/);
+  if (citation) page.citation = citation[1];
   const image = html.match(/<meta property="og:image" content="([^"]+)"/);
   if (image) page.primaryImageOfPage = { '@type': 'ImageObject', url: image[1] };
   const graph = [organization, website, page];
@@ -128,19 +131,17 @@ function setEventCopyForStatus(html, status) {
 }
 
 function renderKerstcorridaCard(html, now) {
-  const card = html.match(/<!-- kerstcorrida:card -->([\s\S]*?)<!-- \/kerstcorrida:card -->/);
+  const card = html.match(/\n?[ \t]*<!-- kerstcorrida:card -->[\s\S]*?<!-- \/kerstcorrida:card -->/);
   if (!card) return html;
   const status = calendar.status(calendar.kerstcorrida.date, now);
-  const pastMarker = '<!-- past-events -->';
-  const pastPosition = html.indexOf(pastMarker);
-  if (pastPosition === -1 || card.index > pastPosition) return html;
-
+  const marker = status === 'Afgelopen event' ? '<!-- past-events -->' : '<!-- upcoming-events -->';
+  if (!html.includes(marker)) return html;
+  // The source is already a recap. Keep dated previews and rebuilds consistent in either direction.
   const updated = setEventCopyForStatus(card[0], status);
-  if (status !== 'Afgelopen event') return html.replace(card[0], () => updated);
-
-  const archived = html.replace(card[0], '').replace(pastMarker, () => `${pastMarker}${updated}`);
-  const upcoming = archived.slice(archived.indexOf('data-upcoming-events'), archived.indexOf('data-no-upcoming'));
-  return /class="(?:[^"\n]*\s)?event-card[\s"]/.test(upcoming) ? archived : archived.replace('data-no-upcoming hidden', 'data-no-upcoming');
+  const rendered = html.replace(card[0], '').replace(marker, () => marker + updated);
+  const upcoming = rendered.slice(rendered.indexOf('data-upcoming-events'), rendered.indexOf('data-past-events'));
+  const hasUpcoming = /class="(?:[^"\n]*\s)?event-card[\s"]/.test(upcoming);
+  return rendered.replace(/data-no-upcoming(?: hidden)?(?=>)/, hasUpcoming ? 'data-no-upcoming hidden' : 'data-no-upcoming');
 }
 
 function addHolidayDecor(html, now) {

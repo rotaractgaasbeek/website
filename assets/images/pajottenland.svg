@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1440 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="tree" stroke-width="1.25">
+      <path d="M0 0v-29m0 16-6-6m6 2 6-7"/>
+      <path d="M-1-8c-5 1-13-3-11-10-4-4-2-12 3-13-1-7 6-11 11-9 5-1 9 4 9 9 6 3 6 10 3 13 0 7-6 10-11 10"/>
+    </g>
+    <g id="poplar" stroke-width="1.3">
+      <path d="M0 0v-36m-1 28c-7-1-8-10-7-17 1-11 4-28 8-28s9 24 8 34c0 5-2 10-5 11"/>
+    </g>
+    <g id="house">
+      <path d="M0 0v-14l9-10h23l9 10V0M9-24l8 10V0m0-14h24M5 0v-8h5v8m14-9v4m9-4v4"/>
+    </g>
+    <path id="birds" d="M0 0q5-1 9 4 3-6 9-6m7-7q4 0 6 3 2-4 6-4"/>
+  </defs>
+  <g stroke="#396183" stroke-width="1.3">
+    <!-- Distant village and fields -->
+    <path d="M0 79Q190 35 340 66T716 77T1015 61T1440 63V120H0" fill="#163652"/>
+    <path d="M265 57V34h-3l11-25 11 25h-3v25m-19-25h22m-11-25V2m-3 3h6m-5 40v-5q2-4 4 0v5m6-4h23l12 13v7m-35-7h35m-51-7h-22l-9 10"/>
+    <use xlink:href="#house" transform="translate(201 57) scale(.8)"/>
+    <use xlink:href="#tree" transform="translate(328 62) scale(.82)"/>
+    <use xlink:href="#tree" transform="translate(344 64) scale(.62)"/>
+    <use xlink:href="#birds" x="369" y="29"/>
+    <use xlink:href="#birds" x="1038" y="22"/>
+    <path d="M67 68q86-8 173 24M91 64q95-5 175 26M119 60q89-1 168 28M150 58q80 3 154 29m699-29q66 3 135 28m-111-30q76 9 130 29m-94-31q71 15 112 30"/>
+    <use xlink:href="#house" transform="translate(1242 59) scale(.72)"/>
+    <use xlink:href="#house" transform="translate(1270 59) scale(.9)"/>
+    <use xlink:href="#tree" transform="translate(1322 60) scale(.85)"/>
+  </g>
+  <g stroke="#527b9a" stroke-width="1.35">
+    <!-- Castle walls and the gatehouse -->
+    <g transform="translate(826 63)">
+      <path d="M0 1v-26h-3l12-28 12 28h-3V0M-3-25h24M9-53v-5m9 31h24l7-9h32l7 9h23m-93 9h25m44 0h24m-71 17v-26h-3l13-21 13 21h-3V0m-23-27h26m5 26v-26h-3l13-21 13 21h-3V0m-23-27h26m-30 6h7M50-48v-6m28 6v-6m33 55v-26h-3l12-28 12 28h-3V4m-21-29h24m-12-28v-5" fill="#193c5b"/>
+      <path d="M6-18v4m6-4v4m-3 6v5m17-9v6m7-6v6m14-14v4m6-4v4m-3 6v5m12 4v-9q2-5 5 0v9m8-19v4m6-4v4m-3 6v5m17-7v6m8-6v6m14-12v4m6-4v4m-3 6v5"/>
+      <path d="M50-54v-5l11 2-11 3" fill="#ee89ad" stroke="#ee89ad"/>
+    </g>
+    <use xlink:href="#tree" transform="translate(787 68) scale(.86)"/>
+    <use xlink:href="#tree" transform="translate(807 66) scale(1.05)"/>
+    <use xlink:href="#tree" transform="translate(987 70) scale(1.02)"/>
+    <use xlink:href="#tree" transform="translate(967 66) scale(.68)"/>
+    <path d="M0 47C163 46 184 112 430 89S755 52 928 62s212 64 512 5v53H0" fill="#1b405e"/>
+    <path d="M585 109q104-37 291-49M626 110q87-31 250-50M696 114q71-30 180-54M744 115q46-27 132-55m0 0c-12 26 113 12 80 46m-80-46c-27 28 90 23 62 45M1110 89q139-12 166-8"/>
+    <use xlink:href="#poplar" transform="translate(39 86) scale(1.22)"/>
+    <use xlink:href="#poplar" transform="translate(61 88) scale(.92)"/>
+    <use xlink:href="#poplar" transform="translate(78 92) scale(1.1)"/>
+    <use xlink:href="#tree" transform="translate(502 85) scale(.87)"/>
+    <use xlink:href="#tree" transform="translate(526 87) scale(1.18)"/>
+    <use xlink:href="#tree" transform="translate(550 91) scale(.82)"/>
+    <use xlink:href="#poplar" transform="translate(1174 93) scale(.86)"/>
+    <use xlink:href="#poplar" transform="translate(1191 92) scale(1.15)"/>
+    <use xlink:href="#poplar" transform="translate(1210 89) scale(.93)"/>
+    <path d="M0 80c210 49 319-26 533 8s257 21 431 10 200 11 476-52v74H0" fill="#153552"/>
+    <path d="M0 106c164 26 280-20 439-15s205 42 453 16 377 12 548-24v37H0" fill="#102c48" stroke="#345978"/>
+    <path d="M0 120h1440" stroke="#102c48" stroke-width="3"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+/* Keep the middle of the photograph clear between the menu and the title. */
+.site-header + main > .page-hero--events:first-child::before {
+  height: clamp(10rem, 15vw, 14rem);
+  background: linear-gradient(#071c32c9, #071c3280 46%, transparent);
+}
+.page-hero.page-hero--events::after {
+  background: linear-gradient(0deg, #06172be6, #07192f91 22%, transparent 58%);
+}
+.page-hero.page-hero--events .page-hero__content {
+  min-height: clamp(25rem, min(48vw, 72svh), 49rem);
+  align-content: end;
+  padding-block: 8rem clamp(2.6rem, 4.5vw, 4.5rem);
+}
+
+.page-hero--events .page-hero__body { max-width: none; }
+.page-hero--events .page-title { font-size: clamp(2.2rem, 4.65vw, 4.1rem); }
+.page-hero--events .page-hero__image img { object-position: center 18%; }
+
+@media (max-width: 700px) {
+  .page-hero.page-hero--events .page-hero__content {
+    min-height: clamp(22rem, 56svh, 30rem);
+    padding-bottom: 2rem;
+  }
+  .page-hero--events .page-hero__image img { object-position: 23% 38%; }
+}
+
+.event-overview { padding-block: clamp(2rem, 3.8vw, 3.5rem) 5rem; }
+.event-overview .section-title { font-size: clamp(1.75rem, 3.15vw, 2.85rem); }
+.event-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+}
+
+.event-section__head .arrow-link { min-height: 40px; }
+.event-section [data-no-upcoming] { margin: 0; color: var(--muted); }
+.event-section [data-upcoming-events] { margin-top: .9rem; }
+.event-section [data-past-events] { margin-top: clamp(1.4rem, 2.3vw, 2rem); }
+
+.event-overview .event-section--past {
+  margin-top: clamp(1.75rem, 3vw, 3rem);
+  padding-top: clamp(1.75rem, 3vw, 3rem);
+  border-top: 1px solid var(--line);
+}
+
+.event-section .event-card {
+  --inset: clamp(1rem, 2vw, 1.6rem);
+  grid-template-columns: clamp(10rem, 16vw, 14rem) minmax(0, 1fr) max-content;
+  column-gap: var(--inset);
+  padding-right: var(--inset);
+  scroll-margin-top: 6rem;
+}
+
+.event-section .event-card__image {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.event-card__image img { position: absolute; inset: 0; }
+.event-card__image--kidsday img { object-position: center 60%; }
+
+/* Isolate the illustrated market from the dated invitation on the original poster. */
+.event-section .event-card__image--market { background: #980b25; }
+.event-card__image--market img {
+  inset: 50% auto auto 50%;
+  translate: -50% -58.2%;
+  height: 360%;
+  width: auto;
+  max-width: none;
+}
+
+.event-section .event-card__content { padding: var(--inset) 0; }
+.event-section .event-card__meta {
+  align-items: center;
+  gap: .35rem .8rem;
+  margin-bottom: .6rem;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+.event-card__meta .tag {
+  min-height: 0;
+  padding: .2rem .65rem;
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+.event-section .event-card h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.7rem);
+  letter-spacing: -.025em;
+  line-height: 1.17;
+}
+
+.event-section .event-card p,
+.event-section .event-card small {
+  margin-top: .5rem;
+  max-width: 70ch;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.event-section .event-card p { font-size: .96rem; }
+.event-section .event-card__action { align-self: center; margin: 0; }
+.event-section .event-card--link:is(:hover, :focus-visible) .arrow-link::after { transform: translate(2px,-2px); }
+.event-section .event-card--link:hover { box-shadow: 0 6px 24px #111f2e0d; }
+
+@media (max-width: 960px) {
+  .event-section .event-card { grid-template-columns: 10rem minmax(0, 1fr); }
+  .event-section .event-card__image { grid-row: 1 / 3; }
+  .event-section .event-card__action { margin: -.25rem 0 var(--inset); }
+}
+
+@media (max-width: 640px) {
+  .event-section__head { display: contents; }
+  .event-section:has([data-upcoming-events]) { display: flex; flex-direction: column; }
+  .event-section__head .arrow-link { order: 1; align-self: flex-start; margin-top: .4rem; }
+  .event-section .event-card {
+    grid-template-columns: clamp(4rem, 20vw, 5.25rem) minmax(0, 1fr);
+    gap: .5rem .85rem;
+    padding: var(--inset);
+    align-items: center;
+  }
+  .event-section .event-card__image { min-height: 5rem; align-self: stretch; border-radius: 3px; }
+  .event-section .event-card__content { display: contents; }
+  .event-section .event-card__meta { margin: 0; gap: .25rem .55rem; font-size: .8rem; }
+  .event-section .event-card :is(p, small, .event-card__action) { grid-column: 1 / -1; margin: 0; }
+  .event-section .event-card p { margin-top: .4rem; }
+}
